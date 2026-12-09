@@ -430,27 +430,159 @@
     }).join('');
   }
 
-  /* ================= 主题分析 ================= */
+  /* ================= 专题深研 ================= */
   async function topics() {
     const tp = await J('topics.json').catch(() => null);
-    if (!tp) { mount(`<p class="empty">主题数据尚未录入。</p>`); return; }
+    if (!tp) { mount(`<p class="empty">专题数据尚未录入。</p>`); return; }
+    const QT = await J('quotes.json').catch(() => null);
+    const AN = byId(A);
+    const link = (t) => { const e = E.find((x) => x.t === t); return e ? `<a class="chip" href="essay.html?id=${e.id}">${esc(e.t)}</a>` : `<span class="chip">${esc(t)}</span>`; };
+    const cap = (note) => note ? `<p class="viz-cap">${esc(note)}</p>` : '';
+    const toc = tp.topics.map((t) => `<a class="chip" href="#tp-${t.id}">${esc(t.no)} ${esc(t.title)}</a>`).join('');
     mount(`
-      ${sec('主题分析', 'Themes')}
-        <p class="section-note">${esc(tp.meta.note || '')}</p>
-        ${chartBox('chTheme', 320)}
-        <div id="themeList" style="margin-top:16px"></div>
+      ${sec('专题深研', 'Deep Dives')}
+        <p class="section-note">${esc(tp.meta.note)}</p>
+        <div class="chips topic-toc">${toc}</div>
+        <div id="tpWrap"></div>
       </section>`);
-    const items = tp.themes || [];
-    mkChart('chTheme', {
-      grid: { left: 100, right: 30, top: 16, bottom: 26 },
-      tooltip: { trigger: 'axis' },
-      xAxis: { type: 'value', splitLine: { lineStyle: { color: '#e6ddcd' } } },
-      yAxis: { type: 'category', data: items.map((x) => x.name).reverse(), axisLabel: { color: '#5b5348' } },
-      series: [{ type: 'bar', data: items.map((x) => x.essays.length).reverse(), itemStyle: { color: '#2e7d78', borderRadius: [0, 3, 3, 0] }, barWidth: '52%', label: { show: true, position: 'right', color: '#5b5348' } }]
-    });
-    $('#themeList').innerHTML = items.map((t) => `<div class="card" style="margin-bottom:14px">
-      <h3>${esc(t.name)}<span class="tag">${t.essays.length} 篇</span></h3><p>${esc(t.desc || '')}</p>
-      <div class="chips">${t.essays.map((id) => { const e = E.find((x) => String(x.id) === String(id)); return e ? `<a class="chip" href="essay.html?id=${e.id}">${esc(e.t)}</a>` : ''; }).join('')}</div></div>`).join('');
+    $('#tpWrap').innerHTML = tp.topics.map((t) => `
+      <article class="topic" id="tp-${t.id}">
+        <header class="topic-head">
+          <span class="topic-no">${esc(t.no)}</span>
+          <div class="topic-hd"><h3 class="topic-title">${esc(t.title)}</h3><p class="topic-sub">${esc(t.subtitle)}</p></div>
+        </header>
+        <p class="topic-hook">${esc(t.hook)}</p>
+        <div class="topic-lead">${t.lead.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+        <div class="topic-viz" id="viz-${t.id}"></div>
+        <div class="topic-findings">${(t.findings || []).map((f) => `<div class="finding"><div class="fk">${esc(f.k)}</div><div class="fv">${esc(f.v)}</div></div>`).join('')}</div>
+        ${t.essays && t.essays.length ? `<div class="topic-essays"><span class="lbl">相关篇目</span>${t.essays.map(link).join('')}</div>` : ''}
+      </article>`).join('');
+
+    // 壹 时代纵轴
+    (function () {
+      const t = tp.topics.find((x) => x.id === 'era'); const box = $('#viz-era'); if (!box) return;
+      const rows = ER.map((er) => ({ n: er.name, v: E.filter((e) => e.e === er.id).length }));
+      box.innerHTML = cap(t.viz.note) + `<div class="chart"><div id="cEra" style="height:300px"></div></div>`;
+      mkChart('cEra', {
+        grid: { left: 56, right: 54, top: 14, bottom: 28 }, tooltip: { trigger: 'axis' },
+        xAxis: { type: 'value', splitLine: { lineStyle: { color: '#e6ddcd' } } },
+        yAxis: { type: 'category', data: rows.map((x) => x.n), axisLabel: { color: '#5b5348' } },
+        series: [{ type: 'bar', data: rows.map((x) => x.v), itemStyle: { color: '#a8322d', borderRadius: [0, 3, 3, 0] }, barWidth: '54%', label: { show: true, position: 'right', color: '#5b5348' } }]
+      });
+    })();
+
+    // 贰 文体 × 时代 热力
+    (function () {
+      const t = tp.topics.find((x) => x.id === 'genre'); const box = $('#viz-genre'); if (!box) return;
+      const eras = ER;
+      const gs = G.slice().sort((a, b) => E.filter((e) => e.g === b.id).length - E.filter((e) => e.g === a.id).length);
+      const data = [];
+      gs.forEach((g, gi) => eras.forEach((er, ei) => { data.push([ei, gi, E.filter((e) => e.g === g.id && e.e === er.id).length]); }));
+      const max = Math.max.apply(null, data.map((d) => d[2]));
+      box.innerHTML = cap(t.viz.note) + `<div class="chart"><div id="cHeat" style="height:${Math.max(360, gs.length * 22 + 96)}px"></div></div>`;
+      mkChart('cHeat', {
+        tooltip: { position: 'top', formatter: (p) => gs[p.value[1]].name + ' · ' + eras[p.value[0]].name + '<br>' + p.value[2] + ' 篇' },
+        grid: { left: 82, right: 24, top: 14, bottom: 68 },
+        xAxis: { type: 'category', data: eras.map((e) => e.name), splitArea: { show: true }, axisLabel: { color: '#5b5348' } },
+        yAxis: { type: 'category', data: gs.map((g) => g.name), splitArea: { show: true }, axisLabel: { color: '#5b5348' } },
+        visualMap: { min: 0, max: max, calculable: true, orient: 'horizontal', left: 'center', bottom: 6, inRange: { color: ['#f7f2e8', '#e7c9b5', '#cf8a6f', '#a8322d'] } },
+        series: [{ type: 'heatmap', data: data, label: { show: true, fontSize: 10, color: '#3a352d' }, emphasis: { itemStyle: { shadowBlur: 6, shadowColor: 'rgba(0,0,0,.3)' } } }]
+      });
+    })();
+
+    // 叁 作者关系网
+    (function () {
+      const t = tp.topics.find((x) => x.id === 'net'); const box = $('#viz-net'); if (!box) return;
+      const base = ['属卷', '作者', '出自', '时代', '文体'];
+      const extra = (REL.edges || []).filter((e) => e.length >= 3 && base.indexOf(e[2]) < 0);
+      const links = extra.map((e) => ({ source: e[0], target: e[1], value: e[2] }));
+      const names = []; const seen = {}; const deg = {};
+      links.forEach((l) => { [l.source, l.target].forEach((n) => { if (!seen[n]) { seen[n] = 1; names.push(n); } deg[n] = (deg[n] || 0) + 1; }); });
+      const nodes = names.map((n) => ({ name: n, symbolSize: 16 + (deg[n] || 1) * 7, label: { show: true, fontSize: 12 } }));
+      box.innerHTML = cap(t.viz.note) + `<div class="chart"><div id="cNet" style="height:480px"></div></div>`;
+      mkChart('cNet', {
+        tooltip: { formatter: (p) => (p.dataType === 'edge' ? String(p.data.value) : String(p.data.name)) },
+        series: [{
+          type: 'graph', layout: 'force', roam: true, draggable: true,
+          force: { repulsion: 460, edgeLength: [70, 150], gravity: 0.08 },
+          label: { color: '#3a352d' }, lineStyle: { color: '#c9bfa8', width: 1.4, curveness: 0.06 },
+          edgeLabel: { show: true, fontSize: 10, color: '#8a5a44', formatter: (p) => p.data.value || '' },
+          emphasis: { focus: 'adjacency' },
+          data: nodes, links: links
+        }]
+      });
+    })();
+
+    // 肆 作者篇数榜
+    (function () {
+      const t = tp.topics.find((x) => x.id === 'rank'); const box = $('#viz-rank'); if (!box) return;
+      const c = {}; E.forEach((e) => { c[e.a] = (c[e.a] || 0) + 1; });
+      const top = Object.keys(c).sort((a, b) => c[b] - c[a]).slice(0, 20).map((id) => ({ n: AN[id] ? AN[id].name : id, v: c[id] }));
+      top.reverse();
+      box.innerHTML = cap(t.viz.note) + `<div class="chart"><div id="cRank" style="height:500px"></div></div>`;
+      mkChart('cRank', {
+        grid: { left: 82, right: 50, top: 12, bottom: 26 }, tooltip: { trigger: 'axis' },
+        xAxis: { type: 'value', splitLine: { lineStyle: { color: '#e6ddcd' } } },
+        yAxis: { type: 'category', data: top.map((x) => x.n), axisLabel: { color: '#5b5348' } },
+        series: [{ type: 'bar', data: top.map((x) => x.v), itemStyle: { color: '#2c4a6e', borderRadius: [0, 3, 3, 0] }, barWidth: '58%', label: { show: true, position: 'right', color: '#5b5348' } }]
+      });
+    })();
+
+    // 伍 谏诤时间线（HTML）
+    (function () {
+      const t = tp.topics.find((x) => x.id === 'remonstrance'); const box = $('#viz-remonstrance'); if (!box) return;
+      const FLOW = [
+        ['石碏谏宠州吁', '直谏 · 谏子之宠'],
+        ['臧僖伯谏观鱼', '以礼规谏'],
+        ['宫之奇谏假道', '设喻 · 唇亡齿寒'],
+        ['召公谏厉王止谤', '借喻 · 防民之口'],
+        ['邹忌讽齐王纳谏', '设喻 · 以家事喻国事'],
+        ['触龙说赵太后', '迂回 · 以情动人'],
+        ['谏太宗十思疏', '条陈 · 载舟覆舟'],
+        ['谏院题名记', '借题发挥 · 讽谏']
+      ];
+      box.innerHTML = cap(t.viz.note) + `<div class="tl-flow">${FLOW.map((row, i) => {
+        const e = E.find((x) => x.t === row[0]);
+        return `<div class="flow-item"><span class="flow-i">${String(i + 1).padStart(2, '0')}</span><div class="flow-b"><a href="essay.html?id=${e ? e.id : ''}" class="flow-t">${esc(row[0])}</a><span class="flow-w">${esc(row[1])}</span></div></div>`;
+      }).join('')}</div>`;
+    })();
+
+    // 陆 名句墙（HTML）
+    (function () {
+      const t = tp.topics.find((x) => x.id === 'quote'); const box = $('#viz-quote'); if (!box) return;
+      if (!QT) { box.innerHTML = `<p class="empty">名句数据未加载。</p>`; return; }
+      const groups = {}; QT.quotes.forEach((q) => { (groups[q.era] = groups[q.era] || []).push(q); });
+      const eras = ER.map((e) => e.name).filter((n) => groups[n]);
+      box.innerHTML = cap(t.viz.note) + eras.map((er) => `
+        <div class="qgroup"><h4 class="qera">${esc(er)}</h4>
+        <div class="qgrid">${groups[er].map((q) => `<div class="qcard"><div class="qq">${esc(q.q)}</div><div class="qmeta"><a href="essay.html?id=${q.e}">${esc(q.t)}</a> · ${esc(q.a)}</div><div class="qnote">${esc(q.note || '')}</div></div>`).join('')}</div></div>`).join('');
+    })();
+
+    // 柒 异文对照（HTML，按篇懒加载）
+    (async function () {
+      const t = tp.topics.find((x) => x.id === 'variant'); const box = $('#viz-variant'); if (!box) return;
+      if (!VAR || !VAR.items) { box.innerHTML = `<p class="empty">异文数据未加载。</p>`; return; }
+      box.innerHTML = cap(t.viz.note) + `<div id="varPick" class="empty">异文数据加载中…</div>`;
+      const picks = VAR.items.slice().sort((a, b) => b.diff_count - a.diff_count).slice(0, 4);
+      const datas = [];
+      for (let i = 0; i < picks.length; i++) {
+        const f = 'variants/' + String(picks[i].id).padStart(3, '0') + '.json';
+        const d = await J(f).catch(() => null); if (d) datas.push(d);
+      }
+      const host = $('#varPick'); if (!host) return;
+      host.className = '';
+      host.innerHTML = datas.map((d) => `
+        <div class="vblock"><h4 class="vtitle">${esc(d.title)}<span class="vtip">${d.diff_count} 处异文</span></h4>
+        <div class="tbl-wrap"><table class="data-table vb"><thead><tr><th>通行本</th><th>古本</th><th>上下文</th></tr></thead><tbody>
+        ${d.diffs.slice(0, 20).map((x) => `<tr><td class="vq">${esc(x.qq)}</td><td class="vg">${esc(x.gw)}</td><td class="vc">…${esc(x.ctx)}…</td></tr>`).join('')}
+        </tbody></table></div></div>`).join('');
+    })();
+
+    // 捌 版本时间线（HTML）
+    (function () {
+      const t = tp.topics.find((x) => x.id === 'edition'); const box = $('#viz-edition'); if (!box) return;
+      box.innerHTML = cap(t.viz.note) + `<div class="timeline">${ED.map((e) => `<div class="tl-item"><div class="era">${esc(e.year)}</div><div class="nm">${esc(e.name)}</div><div class="nt">${esc(e.system)}${e.note ? '　·　' + esc(e.note) : ''}</div></div>`).join('')}</div>`;
+    })();
   }
 
   /* ================= 评点研究 ================= */

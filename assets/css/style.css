@@ -359,3 +359,49 @@ select:focus{outline:2px solid rgba(44,74,110,.35);border-color:var(--dian);}
 .rd-appr{font-size:15px;line-height:1.95;color:var(--ink-2);background:var(--paper-2);border-radius:6px;padding:14px 18px;white-space:pre-wrap;}
 .rd-vartab{font-family:var(--sans);font-size:13px;color:var(--dian);background:none;border:none;cursor:pointer;padding:0;margin:6px 0 2px;text-decoration:underline;}
 .rd-loading{color:var(--ink-3);font-size:14px;text-align:center;padding:30px 0;}
+
+/* ================= 专题深研 ================= */
+.topic-toc{margin:4px 0 22px;}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin:0 0 26px;box-shadow:var(--shadow);}
+.topic-head{display:flex;gap:16px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:12px;}
+.topic-no{flex:0 0 auto;font-size:26px;font-weight:700;color:var(--zhu);font-family:var(--serif);line-height:1;padding-top:4px;}
+.topic-hd{flex:1;}
+.topic-title{margin:0;font-size:20px;color:var(--ink);}
+.topic-sub{margin:3px 0 0;color:var(--ink-3);font-size:13px;}
+.topic-hook{font-size:15px;color:var(--zhu);font-weight:600;margin:16px 0 8px;line-height:1.75;}
+.topic-lead p{margin:8px 0;line-height:1.95;color:var(--ink-2);}
+.topic-viz{margin:18px 0;}
+.viz-cap{font-size:12.5px;color:var(--ink-3);margin:0 0 8px;}
+.topic-findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0;}
+.finding{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--zhu);border-radius:6px;padding:10px 14px;}
+.fk{font-weight:700;color:var(--ink);margin-bottom:4px;font-family:var(--serif);}
+.fv{font-size:13px;color:var(--ink-2);line-height:1.7;}
+.topic-essays{margin-top:14px;}
+.topic-essays .lbl{font-size:12.5px;color:var(--ink-3);margin-right:8px;}
+/* 谏诤时间线 */
+.tl-flow{border-left:2px solid var(--line);margin:8px 0 8px 10px;}
+.flow-item{display:flex;gap:12px;align-items:baseline;padding:9px 0 9px 16px;position:relative;}
+.flow-item::before{content:"";position:absolute;left:-7px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--zhu);}
+.flow-i{color:var(--gold);font-weight:700;font-family:var(--serif);font-size:13px;}
+.flow-b{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;}
+.flow-t{font-weight:600;color:var(--dian);}
+.flow-t:hover{text-decoration:underline;}
+.flow-w{font-size:12.5px;color:var(--ink-3);}
+/* 名句墙 */
+.qgroup{margin:14px 0;}
+.qera{margin:0 0 8px;font-size:15px;color:var(--zhu);border-left:3px solid var(--zhu);padding-left:8px;font-family:var(--serif);}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+.qcard{background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;}
+.qq{font-size:15px;font-weight:600;color:var(--ink);line-height:1.7;font-family:var(--serif);}
+.qmeta{font-size:12.5px;margin:6px 0 4px;color:var(--ink-3);}
+.qmeta a{color:var(--dian);}
+.qmeta a:hover{text-decoration:underline;}
+.qnote{font-size:12.5px;color:var(--ink-2);line-height:1.7;}
+/* 异文对照 */
+.vblock{margin:16px 0;}
+.vtitle{margin:0 0 8px;font-size:16px;color:var(--ink);font-family:var(--serif);}
+.vtip{margin-left:10px;font-size:12px;font-weight:400;color:var(--ink-3);}
+table.vb td.vq{color:var(--zhu);font-weight:600;}
+table.vb td.vg{color:var(--dian);font-weight:600;}
+table.vb td.vc{color:var(--ink-3);font-size:12.5px;}
+@media (max-width:640px){.topic{padding:16px;}.topic-no{font-size:22px;}}
