@@ -304,6 +304,7 @@
         <div id="body" class="entry-text"></div>
         <div id="rd"></div>
         <div id="rel" style="margin-top:20px"></div>
+        <div id="vr" style="margin-top:20px"></div>
         <div class="pager" style="margin-top:18px;display:flex;justify-content:space-between">
           ${prev ? `<a class="btn" href="essay.html?id=${prev.id}">← ${esc(prev.t)}</a>` : '<span></span>'}
           ${next ? `<a class="btn" href="essay.html?id=${next.id}">${esc(next.t)} →</a>` : '<span></span>'}
