@@ -453,3 +453,15 @@ table.vb td.vq{color:var(--zhu);font-weight:600;}
 table.vb td.vg{color:var(--dian);font-weight:600;}
 table.vb td.vc{color:var(--ink-3);font-size:12.5px;}
 @media (max-width:640px){.topic{padding:16px;}.topic-no{font-size:22px;}}
+
+/* 阅读页 · 本体关系层中的人物与地点 */
+.rd-ent h5{margin:14px 0 0;font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:.02em;}
+.rd-ent .chips{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;}
+.rd-ent .chip{cursor:default;}
+.rd-ent .chip:hover{border-color:var(--zhu);color:var(--zhu);}
+
+/* 阅读页 · 本体关系层中的人物与地点 */
+.rd-ent h5{margin:14px 0 0;font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:.02em;}
+.rd-ent .chips{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;}
+.rd-ent .chip{cursor:default;}
+.rd-ent .chip:hover{border-color:var(--zhu);color:var(--zhu);}

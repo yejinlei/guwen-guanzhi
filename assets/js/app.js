@@ -55,7 +55,7 @@
     return out + esc(buf);
   }
 
-  let SITE, E, V, A, S, G, ER, ED, ON, REL, TX, VERS, VAR;
+  let SITE, E, V, A, S, G, ER, ED, ON, REL, TX, VERS, VAR, ENT;
   const PAGE = document.body.dataset.page || 'home';
 
   // 子页面 → 所属顶级大项（与世说新语站六大菜单对齐）
@@ -125,7 +125,7 @@
         <div class="kpis">
           ${[['卷', st.volumes], ['篇', st.essays], ['作者', st.authors], ['典籍', st.sources], ['文体', st.genres], ['时代', st.eras],
              ['版本', st.editions], ['本体类', ON.classes.length], ['对象属性', ON.objectProperties.length], ['受控词表', Object.keys(ON.vocabularies).length],
-             ['简体字数', (st.chars / 10000).toFixed(1) + '万'], ['评点家', st.commentators], ['主题', st.themes], ['精读已录', (st.reader_essays || 0) + ' 篇'], ['注疏', (st.reader_notes || 0) + ' 条'], ['影印入口', st.facsimiles]]
+             ['简体字数', (st.chars / 10000).toFixed(1) + '万'], ['人物', st.characters], ['地点', st.places], ['评点家', st.commentators], ['主题', st.themes], ['精读已录', (st.reader_essays || 0) + ' 篇'], ['注疏', (st.reader_notes || 0) + ' 条'], ['影印入口', st.facsimiles]]
             .map(([k, v]) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="k">${esc(k)}</div></div>`).join('')}
         </div>
       </section>
@@ -194,11 +194,18 @@
         <div class="tbl-wrap"><table class="data-table"><thead><tr><th>类</th><th>中文</th><th>层</th><th>轴</th><th>定义</th></tr></thead><tbody>
           ${ON.classes.map((c) => `<tr><td><code>${esc(c.id)}</code></td><td><b>${esc(c.label)}</b></td><td>${esc(c.layer)}</td><td>${esc(c.axis)}</td><td>${esc(c.note)}</td></tr>`).join('')}
         </tbody></table></div>
-      ${sec('四、对象属性：实体间的关系', 'Object Properties')}
+      ${sec('四、人物轴与地点轴：逐篇标引的实例', 'Characters & Places')}
+        <p class="section-note">人物与地点是七轴中的两轴实例层。全库自 222 篇正文逐篇标引人物 <b>${ENT ? ENT.meta.persons : 0}</b> 条（去重 ${ENT ? ENT.meta.person_terms : 0} 位）、地点 <b>${ENT ? ENT.meta.places : 0}</b> 条（去重 ${ENT ? ENT.meta.place_terms : 0} 处）；凡收录者，其名或别名必见于本篇原文，用字亦以本篇原文为准。悬停可见出现篇数。</p>
+        <div class="grid g2">
+          <div class="card"><h3>人物 · 出现最多<span class="tag">Character</span></h3><div class="chips">${((ENT && ENT.persons) || []).slice(0, 24).map((p) => `<span class="chip" title="见于 ${p.c} 篇">${esc(p.n)} · ${p.c}</span>`).join('') || '<span class="rd-loading">实例待载。</span>'}</div></div>
+          <div class="card"><h3>地点 · 出现最多<span class="tag">Place</span></h3><div class="chips">${((ENT && ENT.places) || []).slice(0, 24).map((p) => `<span class="chip" title="见于 ${p.c} 篇">${esc(p.n)} · ${p.c}</span>`).join('') || '<span class="rd-loading">实例待载。</span>'}</div></div>
+        </div>
+        <p class="section-note" style="margin-top:12px">三元组：<code>gggz:Person_孔子 gggz:appearsIn gggz:Essay_74</code>；<code>gggz:Place_秦 gggz:appearsIn gggz:Essay_59</code>。完整实例见<a href="graph.html">本体图谱</a>的「人物为中心」「地点为中心」视图。</p>
+      ${sec('五、对象属性：实体间的关系', 'Object Properties')}
         <div class="tbl-wrap"><table class="data-table"><thead><tr><th>属性</th><th>域 → 值域</th><th>层</th><th>取值</th></tr></thead><tbody>
           ${ON.objectProperties.map((p) => `<tr><td>${esc(p.name)}</td><td><code>${esc(p.dom)} → ${esc(p.range)}</code></td><td>${esc(p.layer)}</td><td>${p.items.map(esc).join('、')}</td></tr>`).join('')}
         </tbody></table></div>
-      ${sec('五、数据属性与受控词表', 'Datatype Properties & Vocabularies')}
+      ${sec('六、数据属性与受控词表', 'Datatype Properties & Vocabularies')}
         <div class="grid g4">
           ${ON.datatypeProperties.map((p) => `<div class="card"><h3>${esc(p.name)}<span class="tag">${esc(p.en)}</span></h3><p><code>${esc(p.dom)} → ${esc(p.range)}</code></p></div>`).join('')}
         </div>
@@ -206,7 +213,7 @@
           ${Object.entries(ON.vocabularies).map(([k, v]) => `<div class="card"><h3>${esc(v.label)}</h3><p>${esc(v.desc)}</p>
             <div class="chips">${v.terms.map((t) => `<span class="chip"${t.color ? ` style="border-color:${t.color};color:${t.color}"` : ''}>${esc(t.label)}</span>`).join('')}</div></div>`).join('')}
         </div>
-      ${sec('六、三元组示例', 'Triples')}
+      ${sec('七、三元组示例', 'Triples')}
         <div class="tbl-wrap"><table class="data-table"><thead><tr><th>主语</th><th>谓语</th><th>宾语</th><th>轴</th><th>说明</th></tr></thead><tbody>
           ${ON.triples.map((t) => `<tr><td><b>${esc(t.s)}</b></td><td>${esc(t.p)}</td><td>${esc(t.o)}</td><td>${esc(t.axis)}</td><td>${esc(t.note || '')}</td></tr>`).join('')}
         </tbody></table></div>
@@ -217,20 +224,43 @@
   function graph() {
     mount(`
       ${sec('选本知识图谱', 'Knowledge Graph')}
-        <p class="section-note">节点为实体（作者、典籍、时代、卷、文体），边为关系（作者著篇、篇出典籍、篇属时代与文体等）。可拖拽、缩放，点击节点高亮其邻接关系。切换视图可改换图谱的聚焦维度。</p>
+        <p class="section-note">节点为实体（作者、典籍、时代、卷、文体，以及逐篇标引的人物与地点），边为关系（作者著篇、篇出典籍、篇属时代与文体、人物与地点见于某篇）。可拖拽、缩放，点击节点高亮其邻接关系。切换视图可改换图谱的聚焦维度。</p>
         <div class="reader-tools" id="gTools">
           <button class="btn" data-mode="axis" aria-pressed="true">维度总览</button>
           <button class="btn" data-mode="author" aria-pressed="false">作者为中心</button>
           <button class="btn" data-mode="source" aria-pressed="false">典籍为中心</button>
           <button class="btn" data-mode="era" aria-pressed="false">时代为中心</button>
+          <button class="btn" data-mode="person" aria-pressed="false">人物为中心</button>
+          <button class="btn" data-mode="place" aria-pressed="false">地点为中心</button>
         </div>
         ${chartBox('chGraph', 620)}
         <div id="detail"><div class="empty">点击图中节点查看实体详情。</div></div>
       </section>`);
     let chart = null;
-    const NODE_COLOR = { Author: '#a8322d', Source: '#2c4a6e', Era: '#4a6741', Volume: '#c1913c', Genre: '#7c5a8c' };
-    const NODE_SIZE = { Era: 34, Source: 24, Author: 20, Volume: 18, Genre: 16 };
+    const NODE_COLOR = { Author: '#a8322d', Source: '#2c4a6e', Era: '#4a6741', Volume: '#c1913c', Genre: '#7c5a8c', Character: '#8c4a6e', Place: '#2b6d66', Essay: '#8a8478' };
+    const NODE_SIZE = { Era: 34, Source: 24, Author: 20, Volume: 18, Genre: 16, Character: 18, Place: 18, Essay: 11 };
+    // 人物 / 地点为中心的二分图：实体 — 见于何篇
+    function buildEnt(mode) {
+      const nodes = [], links = [], seen = new Set();
+      const key = mode === 'person' ? 'persons' : 'places';
+      const cat = mode === 'person' ? 'Character' : 'Place';
+      const EM = byId(E);
+      const top = ((ENT && ENT[key]) || []).slice(0, 28);
+      const add = (id, name, c, size) => { if (seen.has(id)) return; seen.add(id);
+        nodes.push({ id, name, category: c, symbolSize: size, label: { show: true, fontSize: 11 } }); };
+      const link = (s, t, v) => { if (seen.has(s) && seen.has(t)) links.push({ source: s, target: t, value: v }); };
+      top.forEach((o) => {
+        add('ent:' + o.n, o.n, cat, 12 + Math.min(22, o.c * 2.2));
+        o.e.slice(0, 8).forEach((eid) => {
+          const e = EM[eid]; if (!e) return;
+          add('ess:' + eid, e.t, 'Essay', 10);
+          link('ent:' + o.n, 'ess:' + eid, o.n + ' · ' + e.t);
+        });
+      });
+      return { nodes, links };
+    }
     function build(mode) {
+      if (mode === 'person' || mode === 'place') return buildEnt(mode);
       const nodes = [], links = [];
       const seen = new Set();
       const add = (id, name, cat) => { if (seen.has(id)) return; seen.add(id); nodes.push({ id, name, category: cat, symbolSize: NODE_SIZE[cat] || 16, label: { show: true, fontSize: 11 } }); };
@@ -250,12 +280,13 @@
     function render(mode) {
       const d = build(mode);
       if (chart) chart.dispose();
+      const cats = Object.keys(NODE_COLOR).filter((k) => d.nodes.some((n) => n.category === k));
       chart = mkChart('chGraph', {
         tooltip: { formatter: (p) => (p.dataType === 'edge' ? esc(p.data.value || '') : esc(p.data.name)) },
-        legend: { data: Object.keys(NODE_COLOR), bottom: 0, textStyle: { color: '#5b5348' } },
+        legend: { data: cats, bottom: 0, textStyle: { color: '#5b5348' } },
         series: [{
           type: 'graph', layout: 'force', roam: true, draggable: true,
-          categories: Object.keys(NODE_COLOR).map((k) => ({ name: k, itemStyle: { color: NODE_COLOR[k] } })),
+          categories: cats.map((k) => ({ name: k, itemStyle: { color: NODE_COLOR[k] } })),
           data: d.nodes, links: d.links,
           force: { repulsion: mode === 'axis' ? 130 : 260, edgeLength: [40, 120], gravity: 0.08 },
           lineStyle: { color: '#c9bfae', curveness: 0.12, width: 0.7 },
@@ -267,6 +298,18 @@
         const box = $('#detail');
         if (p.dataType !== 'node') return;
         const [cat, id] = p.data.id.split(':');
+        if (cat === 'ess') {
+          const e = byId(E)[id];
+          if (e) box.innerHTML = `<p><b>${esc(e.t)}</b>　<span class="chip">篇</span></p><p><a href="read.html?id=${e.id}">进入全文阅读</a>　<a href="essay.html?id=${e.id}">逐篇精读</a></p>`;
+          return;
+        }
+        if (cat === 'ent') {
+          const key = mode === 'person' ? 'persons' : 'places';
+          const o = ((ENT && ENT[key]) || []).find((x) => x.n === id);
+          if (o) box.innerHTML = `<p><b>${esc(o.n)}</b>　<span class="chip">${mode === 'person' ? '人物' : '地点'} · 见于 ${o.c} 篇</span></p><p>`
+            + o.e.map((eid) => `<a href="read.html?id=${eid}">${esc((byId(E)[eid] || {}).t || eid)}</a>`).join('、') + '</p>';
+          return;
+        }
         const rec = { Author: () => A.find((x) => x.id === id), Source: () => S.find((x) => x.id === id), Era: () => ER.find((x) => x.id === id), Volume: () => V.find((x) => x.id === id), Genre: () => G.find((x) => x.id === id) }[cat];
         const o = rec && rec();
         if (!o) return;
@@ -912,6 +955,7 @@
             <div class="card"><h3>文体</h3><p>${esc(g ? g.name : '')}</p></div>
             <div class="card"><h3>卷次 · 时代</h3><p>${esc(v ? v.name : '')} · ${esc(en ? en.name : '')}</p></div>
           </div>
+          <div class="rd-ent" id="rd-ent"><p class="rd-loading">人物与地点标引加载中…</p></div>
           <p class="section-note" style="margin-top:12px">三元组：<code>gggz:Essay_${eo.id} gggz:derivesFrom gggz:${esc(eo.s)}</code>；<code>gggz:Essay_${eo.id} gggz:hasGenre gggz:${esc(eo.g)}</code>；<code>gggz:Essay_${eo.id} gggz:writtenBy gggz:${esc(eo.a)}</code>。</p>
         </div>`;
       }
@@ -969,6 +1013,21 @@
         item.classList.add('hl');
         setTimeout(() => item.classList.remove('hl'), 2800);
       });
+
+      const eb = $('#rd-ent');
+      if (eb) {
+        const eo3 = E.find((x) => String(x.id) === String(state.id)) || {};
+        const vnum = String(eo3.v || 'v1').replace(/\D/g, '') || '1';
+        J('entities/v' + vnum + '.json').then((d) => {
+          const rec = (d.essays || []).find((x) => x.id === state.id);
+          if (!rec) { eb.innerHTML = ''; return; }
+          const chip = (x) => `<span class="chip" title="${esc((x.k || '') + '：' + (x.g || ''))}">${esc(x.n)}</span>`;
+          eb.innerHTML = `<h5 style="margin-top:16px">本篇人物 · ${rec.p.length}</h5>
+            <div class="chips">${rec.p.length ? rec.p.map(chip).join('') : '<span class="rd-loading">本篇未标引人物。</span>'}</div>
+            <h5 style="margin-top:14px">本篇地点 · ${rec.l.length}</h5>
+            <div class="chips">${rec.l.length ? rec.l.map(chip).join('') : '<span class="rd-loading">本篇未标引地点。</span>'}</div>`;
+        }).catch(() => { eb.innerHTML = ''; });
+      }
 
       const vb = $('#rd-varbtn');
       if (vb) vb.onclick = async () => {
@@ -1083,11 +1142,12 @@
   async function boot() {
     SITE = await J('site.json');
     await buildNav();
-    [E, V, A, S, G, ER, ED, ON, REL, VERS, VAR] = await Promise.all([
+    [E, V, A, S, G, ER, ED, ON, REL, VERS, VAR, ENT] = await Promise.all([
       J('essays.json'), J('volumes.json'), J('authors.json'), J('sources.json'),
       J('genres.json'), J('eras.json'), J('editions.json'), J('ontology.json'),
       J('relations.json').catch(() => ({ edges: [] })), J('versions.json').catch(() => []),
-      J('variants/index.json').catch(() => ({ items: [], stats: {} }))
+      J('variants/index.json').catch(() => ({ items: [], stats: {} })),
+      J('entities/index.json').catch(() => null)
     ]);
     const views = { home, ontology, graph, volumes, essays, essay, authors, sources, topics, commentary, research, editions, facsimile, read, about };
     await (views[PAGE] || home)();
