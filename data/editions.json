@@ -1,0 +1,10 @@
+[
+  {"id":"wenfutang","name":"文富堂本（尺木堂本）","year":"1698","system":"二吴序本","note":"现存最早版本，含二吴自序与例言"},
+  {"id":"huaijing","name":"锡山怀泾堂本","year":"1768","system":"吴兴祚序本"},
+  {"id":"hongwentang","name":"鸿文堂本","year":"1774","system":"吴兴祚序本"},
+  {"id":"yingxuetang","name":"映雪堂本","year":"1789","system":"吴兴祚序本","note":"刻印精良，现代整理本常用底本"},
+  {"id":"xiaoyoushan","name":"姑苏小酉山房本","year":"清","system":"坊刻本"},
+  {"id":"zhonghua1959","name":"中华书局映雪堂排印本","year":"1959","system":"现代整理本"},
+  {"id":"zhonghua1987","name":"中华书局安平秋点校本","year":"1987","system":"现代整理本","note":"2020年修订重版"},
+  {"id":"shanggu2018","name":"上海古籍《解题汇评本》","year":"2018","system":"现代整理本"}
+]

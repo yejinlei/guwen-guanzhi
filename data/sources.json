@@ -1,0 +1,15 @@
+[
+  {"id":"zuozhuan","name":"左传","type":"史传","eraId":"zhou"},
+  {"id":"guoyu","name":"国语","type":"史传","eraId":"zhou"},
+  {"id":"gongyang","name":"公羊传","type":"经传","eraId":"zhou"},
+  {"id":"guliang","name":"穀梁传","type":"经传","eraId":"zhou"},
+  {"id":"liji","name":"礼记","type":"经传","eraId":"zhou"},
+  {"id":"zhanguoce","name":"战国策","type":"史传","eraId":"zhanguo"},
+  {"id":"chuci","name":"楚辞","type":"辞赋","eraId":"zhanguo"},
+  {"id":"wenxuan","name":"文选","type":"总集","eraId":"liuchao"},
+  {"id":"shiji","name":"史记","type":"史传","eraId":"han"},
+  {"id":"hanshu","name":"汉书","type":"史传","eraId":"han"},
+  {"id":"houhanshu","name":"后汉书","type":"史传","eraId":"han"},
+  {"id":"sanguozhi","name":"三国志","type":"史传","eraId":"liuchao"},
+  {"id":"wenji","name":"别集（作者文集）","type":"别集","eraId":"tang"}
+]

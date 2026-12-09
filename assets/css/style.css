@@ -1,0 +1,32 @@
+:root{--bg:#f7f5f0;--ink:#22201c;--sub:#6b6459;--line:#e2ddd3;--accent:#8c2f1b;--card:#fffefb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.75}
+a{color:inherit;text-decoration:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.6rem;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9;flex-wrap:wrap}
+.brand{font-size:1.25rem;font-weight:700;letter-spacing:.05em}
+.brand span{font-size:.7rem;font-weight:400;color:var(--sub);margin-left:.5rem;letter-spacing:.2em}
+#nav a{padding:.3rem .7rem;border-radius:.4rem;font-size:.95rem;color:var(--sub)}
+#nav a.on{background:var(--accent);color:#fff}
+main{max-width:1080px;margin:0 auto;padding:2rem 1.4rem 4rem}
+footer{text-align:center;color:var(--sub);font-size:.8rem;padding:2rem 0}
+.hero h2{margin:.2rem 0 .6rem;font-size:1.9rem}
+.hero p{color:var(--sub);margin:0 0 1.6rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.9rem;margin-bottom:2rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1rem;text-align:center}
+.card b{display:block;font-size:1.8rem;color:var(--accent)}
+.card span{font-size:.85rem;color:var(--sub)}
+.vol{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1rem 1.2rem;margin-bottom:1rem}
+.vol h3{margin:0 0 .6rem;font-size:1.05rem}
+.vol h3 em{font-style:normal;color:var(--sub);font-size:.8rem;margin-left:.5rem}
+.plist{display:flex;flex-wrap:wrap;gap:.4rem}
+.plist a,.plist .tag{font-size:.9rem;padding:.25rem .6rem;border:1px solid var(--line);border-radius:1rem;background:#fff;display:inline-block}
+.plist a:hover{border-color:var(--accent);color:var(--accent)}
+.tools{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem}
+.tools input,.tools select{padding:.45rem .7rem;border:1px solid var(--line);border-radius:.5rem;font-size:.9rem;background:#fff;font-family:inherit}
+.tools input{flex:1 1 220px}
+.art{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.4rem 1.6rem}
+.art h2{margin:.1rem 0 .3rem}
+.meta{color:var(--sub);font-size:.85rem;margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.meta .tag{padding:.1rem .5rem;border:1px solid var(--line);border-radius:1rem;font-size:.78rem;background:#fff}
+#graph{width:100%;height:620px;background:var(--card);border:1px solid var(--line);border-radius:.7rem}
+.note{color:var(--sub);font-size:.85rem}

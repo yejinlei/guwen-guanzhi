@@ -1,0 +1,27 @@
+{
+  "anthology": "古文观止",
+  "editors": ["吴楚材", "吴调侯"],
+  "editionBase": "yingxuetang",
+  "classes": {
+    "Volume":  { "label": "卷",   "file": "volumes.json" },
+    "Essay":   { "label": "篇",   "file": "essays.json" },
+    "Author":  { "label": "作者", "file": "authors.json" },
+    "Source":  { "label": "典籍", "file": "sources.json" },
+    "Era":     { "label": "时代", "file": "eras.json" },
+    "Genre":   { "label": "文体", "file": "genres.json" },
+    "Edition": { "label": "版本", "file": "editions.json" }
+  },
+  "relations": [
+    "essay.belongsToVolume -> Volume",
+    "essay.derivesFrom -> Source",
+    "author.wrote -> Essay",
+    "essay.era -> Era",
+    "essay.genre -> Genre",
+    "source.era -> Era",
+    "author.era -> Era",
+    "essay.seenInEditions -> Edition[]",
+    "edition.variantOf -> Edition",
+    "essay.themes -> Theme[]",
+    "essay.quotes -> Quote[]"
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {"id":"lunbian","name":"论辩"},
+  {"id":"jianshuo","name":"谏说"},
+  {"id":"ciling","name":"辞令"},
+  {"id":"zoushu","name":"奏疏"},
+  {"id":"zhaoling","name":"诏令"},
+  {"id":"biao","name":"表章"},
+  {"id":"shuxin","name":"书信"},
+  {"id":"xuba","name":"序跋"},
+  {"id":"youji","name":"游记"},
+  {"id":"zaji","name":"杂记"},
+  {"id":"beizhi","name":"碑志"},
+  {"id":"zhuanzhuang","name":"传状"},
+  {"id":"jiwen","name":"祭文"},
+  {"id":"cifu","name":"辞赋"},
+  {"id":"xiyi","name":"檄移"},
+  {"id":"zanci","name":"赞序"},
+  {"id":"jishi","name":"记事"},
+  {"id":"ming","name":"箴铭"}
+]
