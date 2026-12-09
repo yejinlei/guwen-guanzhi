@@ -640,6 +640,48 @@
       </section>`);
   }
 
+  /* ================= 学术研究（总览） ================= */
+  async function research() {
+    const cm = await J('commentary.json').catch(() => null);
+    const st = SITE.stats || {};
+    const tracks = [
+      ['评点研究', 'commentary.html', '《古文观止》本是一部评注本，二吴夹批旁批、篇末总评与正文同为一书之体，欲究选本的批评用心，须先理清这副文本。', ['二吴评语体例', '八位评点家', '三则评语示例']],
+      ['版本谱系', 'editions.html', '自康熙三十四年吴兴祚序本以下，文富堂与映雪堂两支并行，后人改笔与传刻之讹，须以版本为据方能判明。', ['八种版本', '2418 处异文', '公藏影像入口']],
+      ['专题深研', 'topics.html', '把 222 篇放回时代、文体、作者、名句诸轴作量化观察，看这部选本如何从二百余年的文本里取舍。', ['八大专题', '时代纵轴', '关系网与名句墙']],
+      ['关于本站', 'about.html', '交代数据来源、公版边界与体例参照，含本站自撰材料与公版材料的划分说明。', ['数据来源与版权', '影印与识文', '技术实现']],
+    ];
+    const ideas = [
+      ['选本即批评', '选文本身即是一种批评。二吴自述“遍采名家旧注，参以己私”，其去取与圈点，须与评语合观，方能见其标举何体、贬抑何风。'],
+      ['版本即证据', '正文异文不作正误之判，先作版本之归。简体通行本与繁体旧本逐篇对校，凡改笔、讹字、增删皆落于篇，供复核而非定谳。'],
+      ['数据即论证', '诸轴数据由篇目逐条标引而来，凡统计皆有篇可指。可复核是取信的前提，故本站每一数字都能回到具体篇目。'],
+    ];
+    mount(`
+      ${sec('学术研究', 'Research')}
+        <p class="section-note">本站把《古文观止》全帙视作一份可复核的语料：十二卷为经，时代为纬，作者、典籍、文体、主题诸轴为目，逐篇标注并外置为数据。此页列出四条研究进路及其入口，具体材料分见各页。</p>
+        <div class="grid g2">${tracks.map((t) => `<a class="card" href="${esc(t[1])}"><h3>${esc(t[0])}<span class="tag">进路</span></h3><p>${esc(t[2])}</p><div class="chips">${t[3].map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div></a>`).join('')}</div>
+      </section>
+      ${sec('三条读法', 'Approaches')}
+        <div class="grid g3">${ideas.map((x) => `<div class="card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')}</div>
+      </section>
+      ${sec('语料规模', 'Corpus')}
+        <p class="section-note">下列各项均可逐条回溯到篇目，注疏、译文与篇旨评析为本站自撰，正文取公版文本。</p>
+        <div class="grid g4">
+          <div class="card"><h3>${st.volumes || 0}<span class="tag">卷</span></h3><p>全帙十二卷，自《左传》至明末。</p></div>
+          <div class="card"><h3>${st.essays || 0}<span class="tag">篇</span></h3><p>逐篇精读页，含原文、注疏、译文与篇旨。</p></div>
+          <div class="card"><h3>${st.reader_notes || 0}<span class="tag">条注疏</span></h3><p>分 ${st.gloss_types || 0} 类，涉 ${st.gloss_terms || 0} 个词条。</p></div>
+          <div class="card"><h3>${st.variants_diff || 0}<span class="tag">处异文</span></h3><p>简体通行本与繁体旧本逐篇对校所得。</p></div>
+        </div>
+      </section>
+      ${sec('以序例为证', 'Testimony')}
+        <p class="section-note">选本的性质，二吴与序者已自言之。以下引文随本公版，可作“选本即批评”一说的内证。</p>
+        <div class="grid g2">
+          <div class="card"><h3>吴兴祚《古文观止序》<span class="tag">康熙三十四年</span></h3><p class="quote">选简而该，评注详而不繁，其审音、辨字无不精切而确当。</p></div>
+          <div class="card"><h3>二吴《例言》</h3><p class="quote">遍采名家旧注，参以己私。</p></div>
+        </div>
+        ${cm && cm.meta ? `<div class="notice">评点体例与八位评点家的分述见<a href="commentary.html">评点研究</a>；本页引文所据文献：${(cm.meta.sources || []).map((s) => esc(s)).join('　·　')}。</div>` : ''}
+      </section>`);
+  }
+
   /* ================= 版本谱系 ================= */
   async function editions() {
     mount(`
@@ -1047,7 +1089,7 @@
       J('relations.json').catch(() => ({ edges: [] })), J('versions.json').catch(() => []),
       J('variants/index.json').catch(() => ({ items: [], stats: {} }))
     ]);
-    const views = { home, ontology, graph, volumes, essays, essay, authors, sources, topics, commentary, research: commentary, editions, facsimile, read, about };
+    const views = { home, ontology, graph, volumes, essays, essay, authors, sources, topics, commentary, research, editions, facsimile, read, about };
     await (views[PAGE] || home)();
     buildSubnav();
   }

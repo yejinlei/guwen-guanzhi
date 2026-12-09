@@ -233,6 +233,11 @@
     {
      "key": "research",
      "href": "research.html",
+     "label": "研究总览"
+    },
+    {
+     "key": "commentary",
+     "href": "commentary.html",
      "label": "评点研究"
     },
     {
