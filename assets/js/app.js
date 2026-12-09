@@ -20,6 +20,41 @@
   const sec = (t, en) => `<section><h2 class="section-title">${esc(t)}<span class="en">${esc(en || '')}</span></h2>`;
   const byId = (arr) => Object.fromEntries(arr.map((o) => [o.id, o]));
 
+  /* ===== 注疏：类型分四组配色，原文夹注 ===== */
+  const KGRP = {
+    字音: '字词', 字义: '字词', 通假: '字词', 校勘: '字词',
+    名物: '名物', 地名: '名物', 人物: '名物', 官制: '名物',
+    典章: '典章', 典故: '典章', 史事: '典章', 文体: '典章', 句法: '句法'
+  };
+  const KCOL = { 字词: '#a8322d', 名物: '#2c4a6e', 典章: '#a97a25', 句法: '#4a6741' };
+  const KTYPES = ['字义', '字音', '通假', '校勘', '名物', '地名', '人物', '官制', '典章', '典故', '史事', '文体', '句法'];
+  const kcol = (k) => KCOL[KGRP[k] || '字词'];
+  const noteItem = (n, i) =>
+    `<div class="gl-item" id="gln-${i}" data-i="${i}" data-k="${esc(n.k || '字义')}" data-s="${esc((((n.t || '') + ' ' + (n.g || ''))).toLowerCase())}">`
+    + (n.t ? `<span class="gl-t">${esc(n.t)}</span>` : '')
+    + `<span class="gl-k" style="background:${kcol(n.k)}">${esc(n.k || '字义')}</span>`
+    + `<span class="gl-g">${esc(n.g || '')}</span></div>`;
+  /* 把原文中出现的注疏词条裹成可点按的夹注：最长优先、每条只标首见 */
+  function glossify(text, notes) {
+    const cand = (notes || []).map((n, i) => ({ t: (n && n.t) || '', i })).filter((c) => c.t)
+      .sort((a, b) => b.t.length - a.t.length);
+    const used = new Set();
+    let out = '', buf = '', pos = 0;
+    while (pos < text.length) {
+      let hit = null;
+      for (const c of cand) {
+        if (used.has(c.i)) continue;
+        if (text.startsWith(c.t, pos)) { hit = c; break; }
+      }
+      if (hit) {
+        out += esc(buf); buf = '';
+        out += '<span class="gl" data-i="' + hit.i + '">' + esc(hit.t) + '</span>';
+        used.add(hit.i); pos += hit.t.length;
+      } else { buf += text[pos]; pos += 1; }
+    }
+    return out + esc(buf);
+  }
+
   let SITE, E, V, A, S, G, ER, ED, ON, REL, TX, VERS, VAR;
   const PAGE = document.body.dataset.page || 'home';
 
@@ -90,7 +125,7 @@
         <div class="kpis">
           ${[['卷', st.volumes], ['篇', st.essays], ['作者', st.authors], ['典籍', st.sources], ['文体', st.genres], ['时代', st.eras],
              ['版本', st.editions], ['本体类', ON.classes.length], ['对象属性', ON.objectProperties.length], ['受控词表', Object.keys(ON.vocabularies).length],
-             ['简体字数', (st.chars / 10000).toFixed(1) + '万'], ['评点家', st.commentators], ['主题', st.themes], ['精读已录', (st.reader_essays || 0) + ' 篇'], ['影印入口', st.facsimiles]]
+             ['简体字数', (st.chars / 10000).toFixed(1) + '万'], ['评点家', st.commentators], ['主题', st.themes], ['精读已录', (st.reader_essays || 0) + ' 篇'], ['注疏', (st.reader_notes || 0) + ' 条'], ['影印入口', st.facsimiles]]
             .map(([k, v]) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="k">${esc(k)}</div></div>`).join('')}
         </div>
       </section>
@@ -345,12 +380,14 @@
     const ridx = await J('reader/index.json').catch(() => null);
     const rdone = !!(ridx && ridx.items && ridx.items.some((x) => String(x.id) === String(e.id) && x.status === 'done'));
     const rd = rdone ? await J('reader/' + String(e.id).padStart(3, '0') + '.json').catch(() => null) : null;
-    $('#rd').innerHTML = `${sec('注释 · 译文', 'Notes & Translation')}
-      ${rd ? `<div class="grid g2">
-        <div class="card"><h3>注释</h3><ol style="margin:0;padding-left:20px">${(rd.notes || []).map((n) => `<li>${esc(n)}</li>`).join('')}</ol></div>
-        <div class="card"><h3>译文</h3>${(rd.translation || []).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-      </div>${rd.appreciation ? `<div class="card" style="margin-top:14px"><h3>篇旨与评析</h3><p>${esc(rd.appreciation)}</p></div>` : ''}`
-      : `<p class="section-note">本篇的注释与译文正在分批录入；目前已可读白文，并在页末给出该篇的本体关系三元组。</p>`}`;
+    $('#rd').innerHTML = `${sec('注疏 · 译文', 'Gloss & Translation')}
+      ${rd && rd.notes ? `<div class="card"><h3>注疏<span class="tag">${rd.notes.length} 条</span></h3>
+          <div class="gl-list" style="margin-top:14px">${rd.notes.map((n, i) => noteItem(n, i)).join('')}</div></div>
+        <div class="card" style="margin-top:14px"><h3>白话译文</h3>
+          ${(rd.translation || []).map((p) => `<p style="text-indent:2em">${esc(p)}</p>`).join('') || '<p class="section-note">译文待补。</p>'}</div>
+        ${rd.appreciation && rd.appreciation.length ? `<div class="card" style="margin-top:14px"><h3>篇旨与评析</h3>
+          ${rd.appreciation.map((p) => `<p style="text-indent:2em">${esc(p)}</p>`).join('')}</div>` : ''}`
+      : `<p class="section-note">本篇的注疏与译文正在分批录入；目前已可读白文，并在页末给出该篇的本体关系三元组。</p>`}`;
     $('#rel').innerHTML = `${sec('本体关系', 'Relations')}
       <div class="grid g4">
         <div class="card"><h3>作者</h3><p>${esc(AN[e.a] ? AN[e.a].name : '')}（${esc(AN[e.a] ? AN[e.a].dynasty : '')}）</p></div>
@@ -358,7 +395,7 @@
         <div class="card"><h3>文体</h3><p>${esc(GN[e.g] ? GN[e.g].name : '')}</p></div>
         <div class="card"><h3>卷次 · 时代</h3><p>${esc(VN[e.v] ? VN[e.v].name : '')} · ${esc(EN[e.e] ? EN[e.e].name : '')}</p></div>
       </div>
-      <p class="section-note" style="margin-top:12px">三元组：<code>gggz:Essay_${e.id} gggz:derivesFrom gggz:${e.s}</code>；<code>gggz:Essay_${e.id} gggz:hasGenre gggz:${e.g}</code>。逐篇注释与译文正在分批录入，参见<a href="read.html">全文阅读</a>与<a href="topics.html">主题分析</a>。</p>`;
+      <p class="section-note" style="margin-top:12px">三元组：<code>gggz:Essay_${e.id} gggz:derivesFrom gggz:${e.s}</code>；<code>gggz:Essay_${e.id} gggz:hasGenre gggz:${e.g}</code>。逐篇注疏与译文见本页上方，也可在<a href="read.html?id=${e.id}">全文阅读</a>中与白文对读，篇旨归入<a href="topics.html">主题分析</a>。</p>`;
     const vrLite = (VAR && VAR.items ? VAR.items : []).find((x) => String(x.id) === String(e.id)) || null;
     const vrCount = vrLite ? (vrLite.diff_count || 0) : 0;
     $('#vr').innerHTML = `${sec('版本异文对照', 'Variants')}
@@ -657,12 +694,16 @@
     const RIDX = await J('reader/index.json').catch(() => null);
     const items = TIDX.items;
     const amap = Object.fromEntries(items.map((o) => [o.id, o]));
+    const Q = new URLSearchParams(location.search);
+    const openLayers = (Q.get('open') || '').split(',').map((s) => s.trim());
     const state = {
-      id: parseInt(new URLSearchParams(location.search).get('id'), 10) || 1,
-      mode: 'dual',          // jian | fan | baihua | dual
-      notes: false, appr: false, varr: false, rel: false,
+      id: parseInt(Q.get('id'), 10) || 1,
+      mode: ['jian', 'fan', 'baihua', 'dual'].indexOf(Q.get('mode')) >= 0 ? Q.get('mode') : 'dual',
+      notes: openLayers.indexOf('notes') >= 0, appr: openLayers.indexOf('appr') >= 0,
+      varr: openLayers.indexOf('varr') >= 0, rel: openLayers.indexOf('rel') >= 0,
       vol: null, kw: ''
     };
+    let curNotes = [];       // 当前篇注疏（供夹注点按调用）
     state.id = Math.min(items.length, Math.max(1, state.id));
     const volCache = {};
     const rdCache = {};
@@ -679,7 +720,7 @@
 
     mount(`
       ${sec('版本阅读', 'Reader')}
-      <p class="section-note">十二卷 222 篇分层阅读：正文可在简体、繁体、白话、简白对照间切换；学习层挂字词注解与篇旨评析，研究层附简繁异文校勘与本体关系。正文按卷外置于 <code>data/text/</code>，注释译文外置于 <code>data/reader/</code>，全部按需读取。</p>
+      <p class="section-note">十二卷 222 篇分层阅读：正文可在简体、繁体、白话、简白对照间切换。原文中带细点的字词即注疏词条，鼠标悬停出释义，点按即跳到该篇注疏条目。全书注疏 ${esc(String((SITE && SITE.stats && SITE.stats.reader_notes) || 5884))} 条，按字词、名物、典章、句法四类分色，可逐篇检索与筛选；另有篇旨评析、简繁异文校勘与本体关系。正文按卷外置于 <code>data/text/</code>，注疏与译文外置于 <code>data/reader/</code>，注疏索引外置于 <code>data/gloss/</code>，全部按需读取。</p>
 
       <div class="card rd-layers">
         <div class="rd-line">
@@ -691,7 +732,7 @@
         <div class="rd-line">
           <span class="rd-grp study">学习层 · 面向初学者</span>
           <div class="rd-tabs">
-            <button class="rd-tab" data-layer="notes">字词注解</button>
+            <button class="rd-tab" data-layer="notes">注疏</button>
             <button class="rd-tab" data-layer="appr">篇旨评析</button>
           </div>
         </div>
@@ -708,7 +749,7 @@
 
       <div class="card rd-find">
         <div class="rd-findrow">
-          <div class="rd-search"><input id="rd-kw" type="search" placeholder="全书 222 篇实时检索（篇名 / 作者 / 出处 / 正文）"></div>
+          <div class="rd-search"><input id="rd-kw" type="search" placeholder="全书检索：篇名 / 作者 / 出处 / 正文 / 注疏"></div>
           <label class="rd-jump">全书书目：
             <select id="rd-jump"><option value="">— 选择卷·篇，直接跳转 —</option>${chapOpts}</select>
           </label>
@@ -749,6 +790,12 @@
       if (!fullPromise) fullPromise = Promise.all(V.map((_, i) => getVol(i + 1)));
       return fullPromise;
     };
+    // 注疏检索：按卷懒加载注疏索引
+    let glossPromise = null;
+    const loadGlossAll = () => {
+      if (!glossPromise) glossPromise = Promise.all(V.map((_, i) => J('gloss/vol' + String(i + 1).padStart(2, '0') + '.json')));
+      return glossPromise;
+    };
 
     async function render() {
       const meta = amap[state.id];
@@ -766,24 +813,44 @@
 
       const it = await getTextItem(state.id);
       const rd = await getReader(state.id);
-      let html = '';
+      curNotes = (rd && rd.notes) || [];
+      const parasG = (s) => String(s || '').split('\n').map((p) => p.trim()).filter(Boolean)
+        .map((p) => `<p class="rd-p">${glossify(p, curNotes)}</p>`).join('');
+      const trs = (rd && rd.translation && rd.translation.length) ? rd.translation.join('\n') : '本篇白话译文待补。';
+      let html = '<div class="rd-work">';
       if (state.mode === 'dual') {
         html += `<div class="rd-cols dual">
-          <div class="pane"><h5>简体 · 通行本</h5>${paras(it.qq)}</div>
-          <div class="pane baihua"><h5>白话译文</h5>${paras(rd && rd.translation ? rd.translation.join('\n') : '本篇白话译文待补。')}</div>
+          <div class="pane"><h5>简体 · 通行本</h5>${parasG(it.qq)}</div>
+          <div class="pane baihua"><h5>白话译文</h5>${paras(trs)}</div>
         </div>`;
       } else if (state.mode === 'jian') {
-        html += `<div class="rd-cols"><div class="pane">${paras(it.qq)}</div></div>`;
+        html += `<div class="rd-cols"><div class="pane"><h5>简体 · 通行本</h5>${parasG(it.qq)}</div></div>`;
       } else if (state.mode === 'fan') {
-        html += `<div class="rd-cols"><div class="pane trad">${paras(it.gw)}</div></div>`;
+        html += `<div class="rd-cols"><div class="pane trad"><h5>繁体 · 古腾堡本</h5>${paras(it.gw)}</div></div>`;
       } else {
-        html += `<div class="rd-cols"><div class="pane baihua">${paras(rd && rd.translation ? rd.translation.join('\n') : '本篇白话译文待补。')}</div></div>`;
+        html += `<div class="rd-cols"><div class="pane baihua"><h5>白话译文</h5>${paras(trs)}</div></div>`;
       }
+      html += '</div>';
 
       if (state.notes) {
-        const notes = rd && rd.notes ? rd.notes : [];
-        html += `<hr class="rd-divider"><div class="rd-block"><h4>字词注解 · ${notes.length} 条</h4>
-          ${notes.length ? `<div class="rd-notes">${notes.map((n) => `<div class="rd-note">${esc(n)}</div>`).join('')}</div>` : '<p class="rd-loading">本篇注解待补。</p>'}
+        const notes = curNotes;
+        const cnt = {};
+        notes.forEach((n) => { const k = n.k || '字义'; cnt[k] = (cnt[k] || 0) + 1; });
+        html += `<hr class="rd-divider"><div class="rd-block">
+          <div class="gl-head">
+            <h4>注疏 · ${notes.length} 条</h4>
+            <div class="gl-tools">
+              <input class="gl-q" id="gl-q" type="search" placeholder="本篇注疏检索（词条 / 释义）">
+              <span class="gl-cnt" id="gl-cnt"></span>
+            </div>
+          </div>
+          <div class="gl-chips" id="gl-chips">
+            <button class="gl-chip on" data-k="" style="--c:var(--dian)">全部 ${notes.length}</button>
+            ${KTYPES.filter((k) => cnt[k]).map((k) => `<button class="gl-chip" data-k="${k}" style="--c:${kcol(k)}">${esc(k)} ${cnt[k]}</button>`).join('')}
+          </div>
+          <div class="gl-list" id="gl-list">${notes.length
+            ? notes.map((n, i) => noteItem(n, i)).join('')
+            : '<p class="rd-loading">本篇注疏待补。</p>'}</div>
         </div>`;
       }
       if (state.appr) {
@@ -807,6 +874,60 @@
         </div>`;
       }
       $('#rd-content').innerHTML = html;
+
+      // 注疏：类型筛选、本篇检索
+      const chips = $('#gl-chips');
+      if (chips) {
+        let gk = '', gq = '';
+        const applyFl = () => {
+          let n = 0;
+          $$('#gl-list .gl-item').forEach((el) => {
+            const ok = (!gk || el.dataset.k === gk) && (!gq || el.dataset.s.includes(gq));
+            el.style.display = ok ? '' : 'none'; if (ok) n += 1;
+          });
+          const c = $('#gl-cnt'); if (c) c.innerHTML = `显示 <b>${n}</b> 条`;
+        };
+        applyFl();
+        chips.addEventListener('click', (e) => {
+          const b = e.target.closest('.gl-chip'); if (!b) return;
+          gk = b.dataset.k;
+          $$('.gl-chip', chips).forEach((x) => x.classList.toggle('on', x === b));
+          applyFl();
+        });
+        $('#gl-q').addEventListener('input', (e) => { gq = e.target.value.trim().toLowerCase(); applyFl(); });
+      }
+
+      // 夹注：悬停出释义，点按跳到注疏条目
+      let tip = $('#gl-tip');
+      if (!tip) { tip = document.createElement('div'); tip.id = 'gl-tip'; document.body.appendChild(tip); }
+      const showTip = (el) => {
+        const n = curNotes[+el.dataset.i]; if (!n) return;
+        tip.innerHTML = (n.t ? `<b>${esc(n.t)}</b>` : '')
+          + `<i style="background:${kcol(n.k)}">${esc(n.k || '字义')}</i>${esc(n.g || '')}`;
+        tip.style.display = 'block';
+        const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+        let left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8);
+        let top = r.top - h - 10;
+        if (top < 8) top = r.bottom + 10;
+        tip.style.left = left + 'px'; tip.style.top = top + 'px';
+      };
+      const hideTip = () => { tip.style.display = 'none'; };
+      const content = $('#rd-content');
+      content.addEventListener('mouseover', (e) => { const g = e.target.closest('.gl'); if (g) showTip(g); });
+      content.addEventListener('mouseout', (e) => { if (e.target.closest('.gl')) hideTip(); });
+      window.addEventListener('scroll', hideTip, { passive: true });
+      content.addEventListener('click', async (e) => {
+        const g = e.target.closest('.gl'); if (!g) return;
+        hideTip();
+        const i = +g.dataset.i;
+        if (!state.notes) { state.notes = true; await render(); }
+        const item = $('#gln-' + i); if (!item) return;
+        item.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        $$('#gl-list .gl-item').forEach((x) => x.classList.remove('hl'));
+        item.classList.add('hl');
+        setTimeout(() => item.classList.remove('hl'), 2800);
+      });
+
       const vb = $('#rd-varbtn');
       if (vb) vb.onclick = async () => {
         const vr = await J('variants/' + String(state.id).padStart(3, '0') + '.json').catch(() => null);
@@ -870,6 +991,22 @@
             if (hits.length >= 60) break;
           }
         }
+        // 注疏检索：命中释义或词条
+        if (hits.length < 60) {
+          const gv = await loadGlossAll();
+          const seenG = new Set(hits.map((h) => h.o.id));
+          for (const g of gv) for (const nt of g.items) {
+            if (seenG.has(nt.id)) continue;
+            const hay = ((nt.t || '') + ' ' + (nt.g || '')).toLowerCase();
+            if (hay.indexOf(q) >= 0) {
+              const o = amap[nt.id] || {};
+              hits.push({ o: { id: nt.id, t: o.t || '', a: o.a || '', src: o.src || '', v: '' },
+                snip: '注疏 · ' + (nt.t ? nt.t + '：' : '') + (nt.g || '') });
+              seenG.add(nt.id);
+            }
+            if (hits.length >= 60) break;
+          }
+        }
         hits.sort((x, y) => x.o.id - y.o.id);
         $('#rd-result').innerHTML = `“${esc(kw)}” 命中 <b>${hits.length}</b>${hits.length >= 60 ? '（仅显示前 60 条）' : ''} 篇`;
         $('#rd-hits').innerHTML = hits.length ? hits.map((h) =>
@@ -891,7 +1028,7 @@
     mount(`
       ${sec('关于本站', 'About')}
         <div class="card"><h3>数据来源与版权</h3>
-          <p>《古文观止》正文属公版。本站简体正文以通行本（现代标点）为底本，繁体正文取自 Project Gutenberg 公版电子书（#25225）；注释、译文与篇旨评析为本站自撰，不取用任何现代整理本的注释译文原文。</p></div>
+          <p>《古文观止》正文属公版。本站简体正文以通行本（现代标点）为底本，繁体正文取自 Project Gutenberg 公版电子书（#25225）；注疏、白话译文与篇旨评析为本站自撰，不取用任何现代整理本的注释译文原文。</p></div>
         <div class="card" style="margin-top:14px"><h3>影印与识文</h3>
           <p>刻本影印区所收影像取自公藏机构公开资源：国家图书馆·中华古籍资源库藏《重校古文观止善本》六卷书影六幅、中华典藏所示清光绪二十八年善成堂刊本封面，以及自台湾华文电子书库整本取回的《古文观止》民国二十三年新文化书社七版言文对照本（存第三册，全册 214 页）。识文系对影像所作图像识别（VLM-OCR）整理稿，仅供比对，遇阙讹请以原书影像为准。</p></div>
         <div class="card" style="margin-top:14px"><h3>技术</h3>
