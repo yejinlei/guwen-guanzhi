@@ -20,7 +20,7 @@
   const sec = (t, en) => `<section><h2 class="section-title">${esc(t)}<span class="en">${esc(en || '')}</span></h2>`;
   const byId = (arr) => Object.fromEntries(arr.map((o) => [o.id, o]));
 
-  let SITE, E, V, A, S, G, ER, ED, ON, REL, TX, VERS;
+  let SITE, E, V, A, S, G, ER, ED, ON, REL, TX, VERS, VAR;
   const PAGE = document.body.dataset.page || 'home';
 
   async function buildNav() {
