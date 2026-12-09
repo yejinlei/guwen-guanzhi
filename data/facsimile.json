@@ -1,12 +1,1167 @@
 {
  "meta": {
-  "note": "本区收录《古文观止》古本的影像与识文，并给出各公藏机构的公开影像入口。清代刻本与民国旧本影像属公版；原书影像的复制、转载须遵守影像提供馆的使用条款。",
+  "note": "本區收錄《古文觀止》古本的影像與識文，並給出各公藏機構的公開影像入口。清代刻本與民國舊本影像屬公版；原書影像的複製、轉載須遵守影像提供館的使用條款。",
   "policy": "本地藏影取自公开馆藏影像，仅供研读比对；其余机构入口点开后请在站内检索“古文观止”逐页浏览。"
  },
  "local": {
   "heading": "本站藏影 · 影印与识文",
-  "note": "以下影像由本站自公开馆藏取回并整理，并附图像识别（VLM）所得之文字。凡识文为图像识别结果，仅供比对，遇阙文、讹字请以原书影像为准。",
+  "note": "以下影像由本站自公開館藏取回並整理，並附圖像識別（VLM）所得之文字。凡識文為圖像識別結果，僅供比對，遇闕文、訛字請以原書影像為準。",
   "items": [
+   {
+    "id": "ggz1934",
+    "name": "《古文觀止》民國二十三年新文化書社七版（言文對照本）· 存第三册",
+    "source": "臺灣華文電子書庫 · 國家圖書館藏本（登錄號 005288840）",
+    "version": "民國二十三年（1934）上海新文化書社第七版 · 鉛印言文對照本",
+    "note": "全册 214 頁，由本站自臺灣華文電子書庫整本取回並逐頁抽出影像。此本每篇分「原文（附二吳夾批眉批）」與「白話文」兩欄排印，舊式句讀，可用以見民國塾課讀本之面貌，並校讀舊本評批。識文見下「識文檔」。",
+    "pages": [
+     {
+      "img": "facsimile/pages/ggz1934/p-001.jpg",
+      "label": "第 1 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-002.jpg",
+      "label": "第 2 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-003.jpg",
+      "label": "第 3 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-004.jpg",
+      "label": "第 4 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-005.jpg",
+      "label": "第 5 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-006.jpg",
+      "label": "第 6 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-007.jpg",
+      "label": "第 7 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-008.jpg",
+      "label": "第 8 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-009.jpg",
+      "label": "第 9 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-010.jpg",
+      "label": "第 10 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-011.jpg",
+      "label": "第 11 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-012.jpg",
+      "label": "第 12 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-013.jpg",
+      "label": "第 13 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-014.jpg",
+      "label": "第 14 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-015.jpg",
+      "label": "第 15 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-016.jpg",
+      "label": "第 16 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-017.jpg",
+      "label": "第 17 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-018.jpg",
+      "label": "第 18 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-019.jpg",
+      "label": "第 19 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-020.jpg",
+      "label": "第 20 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-021.jpg",
+      "label": "第 21 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-022.jpg",
+      "label": "第 22 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-023.jpg",
+      "label": "第 23 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-024.jpg",
+      "label": "第 24 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-025.jpg",
+      "label": "第 25 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-026.jpg",
+      "label": "第 26 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-027.jpg",
+      "label": "第 27 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-028.jpg",
+      "label": "第 28 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-029.jpg",
+      "label": "第 29 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-030.jpg",
+      "label": "第 30 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-031.jpg",
+      "label": "第 31 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-032.jpg",
+      "label": "第 32 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-033.jpg",
+      "label": "第 33 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-034.jpg",
+      "label": "第 34 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-035.jpg",
+      "label": "第 35 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-036.jpg",
+      "label": "第 36 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-037.jpg",
+      "label": "第 37 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-038.jpg",
+      "label": "第 38 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-039.jpg",
+      "label": "第 39 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-040.jpg",
+      "label": "第 40 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-041.jpg",
+      "label": "第 41 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-042.jpg",
+      "label": "第 42 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-043.jpg",
+      "label": "第 43 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-044.jpg",
+      "label": "第 44 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-045.jpg",
+      "label": "第 45 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-046.jpg",
+      "label": "第 46 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-047.jpg",
+      "label": "第 47 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-048.jpg",
+      "label": "第 48 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-049.jpg",
+      "label": "第 49 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-050.jpg",
+      "label": "第 50 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-051.jpg",
+      "label": "第 51 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-052.jpg",
+      "label": "第 52 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-053.jpg",
+      "label": "第 53 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-054.jpg",
+      "label": "第 54 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-055.jpg",
+      "label": "第 55 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-056.jpg",
+      "label": "第 56 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-057.jpg",
+      "label": "第 57 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-058.jpg",
+      "label": "第 58 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-059.jpg",
+      "label": "第 59 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-060.jpg",
+      "label": "第 60 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-061.jpg",
+      "label": "第 61 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-062.jpg",
+      "label": "第 62 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-063.jpg",
+      "label": "第 63 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-064.jpg",
+      "label": "第 64 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-065.jpg",
+      "label": "第 65 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-066.jpg",
+      "label": "第 66 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-067.jpg",
+      "label": "第 67 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-068.jpg",
+      "label": "第 68 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-069.jpg",
+      "label": "第 69 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-070.jpg",
+      "label": "第 70 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-071.jpg",
+      "label": "第 71 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-072.jpg",
+      "label": "第 72 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-073.jpg",
+      "label": "第 73 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-074.jpg",
+      "label": "第 74 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-075.jpg",
+      "label": "第 75 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-076.jpg",
+      "label": "第 76 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-077.jpg",
+      "label": "第 77 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-078.jpg",
+      "label": "第 78 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-079.jpg",
+      "label": "第 79 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-080.jpg",
+      "label": "第 80 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-081.jpg",
+      "label": "第 81 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-082.jpg",
+      "label": "第 82 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-083.jpg",
+      "label": "第 83 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-084.jpg",
+      "label": "第 84 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-085.jpg",
+      "label": "第 85 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-086.jpg",
+      "label": "第 86 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-087.jpg",
+      "label": "第 87 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-088.jpg",
+      "label": "第 88 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-089.jpg",
+      "label": "第 89 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-090.jpg",
+      "label": "第 90 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-091.jpg",
+      "label": "第 91 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-092.jpg",
+      "label": "第 92 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-093.jpg",
+      "label": "第 93 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-094.jpg",
+      "label": "第 94 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-095.jpg",
+      "label": "第 95 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-096.jpg",
+      "label": "第 96 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-097.jpg",
+      "label": "第 97 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-098.jpg",
+      "label": "第 98 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-099.jpg",
+      "label": "第 99 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-100.jpg",
+      "label": "第 100 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-101.jpg",
+      "label": "第 101 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-102.jpg",
+      "label": "第 102 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-103.jpg",
+      "label": "第 103 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-104.jpg",
+      "label": "第 104 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-105.jpg",
+      "label": "第 105 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-106.jpg",
+      "label": "第 106 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-107.jpg",
+      "label": "第 107 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-108.jpg",
+      "label": "第 108 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-109.jpg",
+      "label": "第 109 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-110.jpg",
+      "label": "第 110 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-111.jpg",
+      "label": "第 111 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-112.jpg",
+      "label": "第 112 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-113.jpg",
+      "label": "第 113 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-114.jpg",
+      "label": "第 114 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-115.jpg",
+      "label": "第 115 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-116.jpg",
+      "label": "第 116 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-117.jpg",
+      "label": "第 117 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-118.jpg",
+      "label": "第 118 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-119.jpg",
+      "label": "第 119 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-120.jpg",
+      "label": "第 120 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-121.jpg",
+      "label": "第 121 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-122.jpg",
+      "label": "第 122 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-123.jpg",
+      "label": "第 123 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-124.jpg",
+      "label": "第 124 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-125.jpg",
+      "label": "第 125 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-126.jpg",
+      "label": "第 126 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-127.jpg",
+      "label": "第 127 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-128.jpg",
+      "label": "第 128 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-129.jpg",
+      "label": "第 129 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-130.jpg",
+      "label": "第 130 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-131.jpg",
+      "label": "第 131 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-132.jpg",
+      "label": "第 132 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-133.jpg",
+      "label": "第 133 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-134.jpg",
+      "label": "第 134 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-135.jpg",
+      "label": "第 135 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-136.jpg",
+      "label": "第 136 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-137.jpg",
+      "label": "第 137 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-138.jpg",
+      "label": "第 138 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-139.jpg",
+      "label": "第 139 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-140.jpg",
+      "label": "第 140 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-141.jpg",
+      "label": "第 141 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-142.jpg",
+      "label": "第 142 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-143.jpg",
+      "label": "第 143 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-144.jpg",
+      "label": "第 144 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-145.jpg",
+      "label": "第 145 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-146.jpg",
+      "label": "第 146 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-147.jpg",
+      "label": "第 147 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-148.jpg",
+      "label": "第 148 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-149.jpg",
+      "label": "第 149 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-150.jpg",
+      "label": "第 150 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-151.jpg",
+      "label": "第 151 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-152.jpg",
+      "label": "第 152 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-153.jpg",
+      "label": "第 153 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-154.jpg",
+      "label": "第 154 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-155.jpg",
+      "label": "第 155 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-156.jpg",
+      "label": "第 156 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-157.jpg",
+      "label": "第 157 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-158.jpg",
+      "label": "第 158 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-159.jpg",
+      "label": "第 159 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-160.jpg",
+      "label": "第 160 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-161.jpg",
+      "label": "第 161 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-162.jpg",
+      "label": "第 162 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-163.jpg",
+      "label": "第 163 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-164.jpg",
+      "label": "第 164 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-165.jpg",
+      "label": "第 165 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-166.jpg",
+      "label": "第 166 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-167.jpg",
+      "label": "第 167 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-168.jpg",
+      "label": "第 168 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-169.jpg",
+      "label": "第 169 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-170.jpg",
+      "label": "第 170 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-171.jpg",
+      "label": "第 171 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-172.jpg",
+      "label": "第 172 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-173.jpg",
+      "label": "第 173 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-174.jpg",
+      "label": "第 174 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-175.jpg",
+      "label": "第 175 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-176.jpg",
+      "label": "第 176 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-177.jpg",
+      "label": "第 177 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-178.jpg",
+      "label": "第 178 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-179.jpg",
+      "label": "第 179 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-180.jpg",
+      "label": "第 180 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-181.jpg",
+      "label": "第 181 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-182.jpg",
+      "label": "第 182 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-183.jpg",
+      "label": "第 183 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-184.jpg",
+      "label": "第 184 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-185.jpg",
+      "label": "第 185 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-186.jpg",
+      "label": "第 186 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-187.jpg",
+      "label": "第 187 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-188.jpg",
+      "label": "第 188 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-189.jpg",
+      "label": "第 189 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-190.jpg",
+      "label": "第 190 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-191.jpg",
+      "label": "第 191 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-192.jpg",
+      "label": "第 192 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-193.jpg",
+      "label": "第 193 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-194.jpg",
+      "label": "第 194 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-195.jpg",
+      "label": "第 195 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-196.jpg",
+      "label": "第 196 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-197.jpg",
+      "label": "第 197 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-198.jpg",
+      "label": "第 198 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-199.jpg",
+      "label": "第 199 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-200.jpg",
+      "label": "第 200 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-201.jpg",
+      "label": "第 201 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-202.jpg",
+      "label": "第 202 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-203.jpg",
+      "label": "第 203 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-204.jpg",
+      "label": "第 204 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-205.jpg",
+      "label": "第 205 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-206.jpg",
+      "label": "第 206 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-207.jpg",
+      "label": "第 207 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-208.jpg",
+      "label": "第 208 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-209.jpg",
+      "label": "第 209 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-210.jpg",
+      "label": "第 210 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-211.jpg",
+      "label": "第 211 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-212.jpg",
+      "label": "第 212 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-213.jpg",
+      "label": "第 213 頁",
+      "ocr": ""
+     },
+     {
+      "img": "facsimile/pages/ggz1934/p-214.jpg",
+      "label": "第 214 頁",
+      "ocr": ""
+     }
+    ],
+    "ocr_docs": [
+     {
+      "range": "001",
+      "label": "第一頁（封面）",
+      "file": "facsimile/ocr/識文_001.md",
+      "chars": 6
+     },
+     {
+      "range": "002",
+      "label": "第二頁（卷端／目次）",
+      "file": "facsimile/ocr/識文_002.md",
+      "chars": 415
+     },
+     {
+      "range": "003",
+      "label": "第三頁",
+      "file": "facsimile/ocr/識文_003.md",
+      "chars": 445
+     },
+     {
+      "range": "004",
+      "label": "第四頁",
+      "file": "facsimile/ocr/識文_004.md",
+      "chars": 602
+     },
+     {
+      "range": "005",
+      "label": "第五頁",
+      "file": "facsimile/ocr/識文_005.md",
+      "chars": 525
+     },
+     {
+      "range": "006",
+      "label": "第六頁",
+      "file": "facsimile/ocr/識文_006.md",
+      "chars": 432
+     },
+     {
+      "range": "007-010",
+      "label": "第 7–10 頁",
+      "file": "facsimile/ocr/識文_007-010.md",
+      "chars": 3670
+     },
+     {
+      "range": "011-030",
+      "label": "第 11–30 頁",
+      "file": "facsimile/ocr/識文_011-030.md",
+      "chars": 12788
+     },
+     {
+      "range": "031-060",
+      "label": "第 31–60 頁",
+      "file": "facsimile/ocr/識文_031-060.md",
+      "chars": 26519
+     },
+     {
+      "range": "061-100",
+      "label": "第 61–100 頁",
+      "file": "facsimile/ocr/識文_061-100.md",
+      "chars": 39014
+     },
+     {
+      "range": "101-160",
+      "label": "第 101–160 頁",
+      "file": "facsimile/ocr/識文_101-160.md",
+      "chars": 41298
+     },
+     {
+      "range": "161-214",
+      "label": "第 161–214 頁",
+      "file": "facsimile/ocr/識文_161-214.md",
+      "chars": 36765
+     }
+    ],
+    "pdf": "facsimile/古文观止_民国二十三年新文化书社七版_存第三册.pdf",
+    "pdfNote": "整本 PDF（214 頁，約 19 MB），可下載保存、離線校讀。"
+   },
    {
     "id": "nlc",
     "name": "《重校古文觀止善本》（六卷）卷端書影",
@@ -14,12 +1169,42 @@
     "version": "清刻本（善本）",
     "note": "國家圖書館藏《古文觀止》六卷善本，書題全稱《重校古文觀止善本》，卷端舊題「山陰吳留邨先生鑑定」，與晚清善成堂藏板本同屬一系。本站取回其公開書影六幅，識文附於各頁之下。",
     "pages": [
-     { "img": "facsimile/pages/nlc_001.jpg", "label": "書名葉", "ocr": "重校古文觀止善本", "src": "http://read.nlc.cn/img1/img892/20181114_01/GBZX0301011684_001.jpg" },
-     { "img": "facsimile/pages/nlc_002.jpg", "label": "書影（二）", "ocr": "", "src": "http://read.nlc.cn/img1/img892/20181114_01/GBZX0301011684_002.jpg" },
-     { "img": "facsimile/pages/nlc_003.jpg", "label": "書影（三）", "ocr": "", "src": "http://read.nlc.cn/img1/img892/20181114_01/GBZX0301011684_003.jpg" },
-     { "img": "facsimile/pages/nlc_004.jpg", "label": "書影（四）", "ocr": "", "src": "http://read.nlc.cn/img1/img892/20181114_01/GBZX0301011684_004.jpg" },
-     { "img": "facsimile/pages/nlc_005.jpg", "label": "書影（五）", "ocr": "", "src": "http://read.nlc.cn/img1/img892/20181114_01/GBZX0301011684_005.jpg" },
-     { "img": "facsimile/pages/nlc_006.jpg", "label": "書影（六）", "ocr": "", "src": "http://read.nlc.cn/img1/img892/20181114_01/GBZX0301011684_006.jpg" }
+     {
+      "img": "facsimile/pages/nlc_001.jpg",
+      "label": "書名葉",
+      "ocr": "重校古文觀止善本",
+      "src": "http://read.nlc.cn/img1/img892/20181114_01/GBZX0301011684_001.jpg"
+     },
+     {
+      "img": "facsimile/pages/nlc_002.jpg",
+      "label": "書影（二）",
+      "ocr": "",
+      "src": "http://read.nlc.cn/img1/img892/20181114_01/GBZX0301011684_002.jpg"
+     },
+     {
+      "img": "facsimile/pages/nlc_003.jpg",
+      "label": "書影（三）",
+      "ocr": "",
+      "src": "http://read.nlc.cn/img1/img892/20181114_01/GBZX0301011684_003.jpg"
+     },
+     {
+      "img": "facsimile/pages/nlc_004.jpg",
+      "label": "書影（四）",
+      "ocr": "",
+      "src": "http://read.nlc.cn/img1/img892/20181114_01/GBZX0301011684_004.jpg"
+     },
+     {
+      "img": "facsimile/pages/nlc_005.jpg",
+      "label": "書影（五）",
+      "ocr": "",
+      "src": "http://read.nlc.cn/img1/img892/20181114_01/GBZX0301011684_005.jpg"
+     },
+     {
+      "img": "facsimile/pages/nlc_006.jpg",
+      "label": "書影（六）",
+      "ocr": "",
+      "src": "http://read.nlc.cn/img1/img892/20181114_01/GBZX0301011684_006.jpg"
+     }
     ]
    },
    {
@@ -29,7 +1214,12 @@
     "version": "清光緒二十八年（1902）善成堂刊本",
     "note": "清光緒二十八年（壬寅）善成堂雕版重校刊本，書題全稱《重校古文觀止善本》，卷端題署「山陰吳留邨先生鑑定」，書末附國朝文，為晚清流傳極廣的塾課讀本。",
     "pages": [
-     { "img": "facsimile/pages/diancang_cover.jpg", "label": "封面書影", "ocr": "", "src": "" }
+     {
+      "img": "facsimile/pages/diancang_cover.jpg",
+      "label": "封面書影",
+      "ocr": "",
+      "src": ""
+     }
     ]
    }
   ]
@@ -46,8 +1236,8 @@
    "name": "《古文觀止》1934 年七版（新文化書社）",
    "url": "https://taiwanebook.ncl.edu.tw/zhtw/book/NCL-9910010716",
    "source": "臺灣華文電子書庫 · 國家圖書館",
-   "pages": "存第三册，214 頁，登錄號 005288840",
-   "note": "民國二十三年（1934）上海新文化書社第七版，國家圖書館藏本影像，可在線逐頁翻讀並整本取回。屬民國鉛印本，非清刻原刻，可據以看舊本行款與舊式標點。"
+   "pages": "存第三册，214 頁，登錄號 005288840（已由本站整本取回）",
+   "note": "民國二十三年（1934）上海新文化書社第七版，國家圖書館藏本影像，言文對照本，存第三册。本站已自該館電子書庫整本取回全 214 頁影像，抽出整理並附識文，見上「本站藏影」；原書仍可在線逐頁翻讀。"
   },
   {
    "name": "《古文觀止》六卷 · 清光緒二十八年善成堂刊本",

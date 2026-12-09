@@ -37,9 +37,11 @@
   "reader_essays": 222,
   "reader_notes": 1240,
   "reader_translations": 222,
-  "facsimiles": 9,
-  "facsimile_pages": 7,
-  "chars": 296510
+  "facsimiles": 3,
+  "facsimile_pages": 221,
+  "chars": 296510,
+  "variant_essays": 222,
+  "variants_diff": 2418
  },
  "axes": [
   {

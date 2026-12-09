@@ -332,6 +332,12 @@
         <div class="card"><h3>卷次 · 时代</h3><p>${esc(VN[e.v] ? VN[e.v].name : '')} · ${esc(EN[e.e] ? EN[e.e].name : '')}</p></div>
       </div>
       <p class="section-note" style="margin-top:12px">三元组：<code>gggz:Essay_${e.id} gggz:derivesFrom gggz:${e.s}</code>；<code>gggz:Essay_${e.id} gggz:hasGenre gggz:${e.g}</code>。逐篇注释与译文正在分批录入，参见<a href="read.html">全文阅读</a>与<a href="topics.html">主题分析</a>。</p>`;
+    const vr = VAR && VAR.items ? VAR.items.find((x) => x.id === e.id) : null;
+    $('#vr').innerHTML = `${sec('版本异文对照', 'Variants')}
+      ${vr && vr.diffs && vr.diffs.length ? `<p class="section-note">以简体通行本（现代标点）与古腾堡繁体本（无现代标点）对校，本篇去标点归一后共 ${vr.diffs.length} 处字词差异；此处仅列机器对校所得，原书异文可能更多。</p>
+        <div class="tbl-wrap"><table class="data-table"><thead><tr><th>类型</th><th>通行本</th><th>古本</th><th>上下文</th></tr></thead><tbody>
+        ${vr.diffs.map((d) => `<tr><td>${esc(d.type)}</td><td>${esc(d.qq || '—')}</td><td>${esc(d.gw || '—')}</td><td>${esc(d.ctx || '')}</td></tr>`).join('')}
+        </tbody></table></div>` : `<p class="section-note">本篇两路公版正文无显著字词差异。</p>`}`;
   }
 
   /* ================= 作者谱系 ================= */
@@ -439,6 +445,12 @@
       ${sec('本站所据正文', 'Texts')}
         <p class="section-note">正文一律取自公版文本：简体通行本（现代标点）为主版本，繁体古腾堡本作对照，另有古诗词网简体繁体对照本与塔读别本目录作版本参考。逐篇对读见<a href="read.html">全文阅读</a>，切换“简体 / 繁体”即可。</p>
         <div class="grid g2">${VERS.map((v) => `<div class="card"><h3>${esc(v.name)}<span class="tag">${esc(v.charset)}</span></h3><p>${esc(v.note || '')}</p><div class="chips"><span class="chip">${esc(v.punctuation)}</span><span class="chip">${esc(v.coverage)}</span><span class="chip">${esc(v.source)}</span></div></div>`).join('')}</div>
+      </section>
+      ${sec('逐篇异文对照', 'Variants')}
+        <p class="section-note">以简体通行本（现代标点）与古腾堡繁体本（无现代标点）两路公版正文逐篇对校，去标点归一后标注字词异文，全书共 ${(VAR && VAR.stats && VAR.stats.diff_total) || 0} 处。下表列异文最多的篇目，点篇名可进入精读页查看逐条异文。</p>
+        <div class="tbl-wrap"><table class="data-table"><thead><tr><th>篇名</th><th>所出</th><th>异文数</th></tr></thead><tbody>
+          ${(VAR && VAR.items ? VAR.items : []).slice().sort((a, b) => b.diff_count - a.diff_count).slice(0, 20).map((x) => `<tr><td><a href="essay.html?id=${x.id}">${esc(x.title)}</a></td><td>${esc(x.src)}</td><td>${x.diff_count}</td></tr>`).join('')}
+        </tbody></table></div>
       </section>`);
   }
 
@@ -447,7 +459,14 @@
     const fd = await J('facsimile.json').catch(() => null);
     if (!fd) { mount(`<p class="empty">影印数据尚未录入。</p>`); return; }
     const loc = (fd.local && fd.local.items) || [];
-    const strip = (bk) => `<div class="fac-strip">${(bk.pages || []).map((p) => `<figure style="display:inline-block;margin:0 10px 12px 0;width:132px;vertical-align:top"><img src="${esc(p.img)}" alt="${esc(bk.name + ' ' + (p.label || ''))}" loading="lazy" style="width:100%;border:1px solid #d8cfbd;background:#fff"><figcaption style="font-size:12px;color:#6b6255;margin-top:4px">${esc(p.label || '')}${p.ocr ? '<br>識文：' + esc(p.ocr) : ''}</figcaption></figure>`).join('')}</div>`;
+    const strip = (bk) => {
+      const n = (bk.pages || []).length;
+      const figs = (bk.pages || []).map((p) => `<figure style="display:inline-block;margin:0 10px 12px 0;width:132px;vertical-align:top"><img src="${esc(p.img)}" alt="${esc(bk.name + ' ' + (p.label || ''))}" loading="lazy" style="width:100%;border:1px solid #d8cfbd;background:#fff"><figcaption style="font-size:12px;color:#6b6255;margin-top:4px">${esc(p.label || '')}${p.ocr ? '<br>識文：' + esc(p.ocr) : ''}</figcaption></figure>`).join('');
+      const cnt = n > 20 ? `<p class="section-note">全册共 ${n} 頁影像，已逐頁存於站內，下依次陳列。</p>` : '';
+      const docs = (bk.ocr_docs && bk.ocr_docs.length) ? `<div class="notice" style="margin-top:10px">識文檔（圖像識別原始整理稿，點開閱讀）：${bk.ocr_docs.map((d) => `<a href="${esc(d.file)}" target="_blank" rel="noopener">${esc(d.label)} · 約 ${d.chars} 字</a>`).join('　·　')}</div>` : '';
+      const pdf = bk.pdf ? `<div class="notice" style="margin-top:10px"><a class="btn" href="${esc(bk.pdf)}" download>下載整本 PDF</a>　${esc(bk.pdfNote || '')}</div>` : '';
+      return `${cnt}<div class="fac-strip">${figs}</div>${docs}${pdf}`;
+    };
     mount(`
       ${sec('刻本影印区', 'Facsimile')}
         <p class="section-note">${esc((fd.meta && fd.meta.note) || '收录公版刻本与旧本的扫描影像，与通行本正文对读。')}</p>
@@ -501,7 +520,7 @@
         <div class="card"><h3>数据来源与版权</h3>
           <p>《古文观止》正文属公版。本站简体正文以通行本（现代标点）为底本，繁体正文取自 Project Gutenberg 公版电子书（#25225）；注释、译文与篇旨评析为本站自撰，不取用任何现代整理本的注释译文原文。</p></div>
         <div class="card" style="margin-top:14px"><h3>影印与识文</h3>
-          <p>刻本影印区所收书影取自公藏机构公开影像：国家图书馆·中华古籍资源库藏《重校古文观止善本》六卷书影六幅，以及中华典藏所示清光绪二十八年善成堂刊本封面。页下识文系对影像所作图像识别（VLM-OCR）结果，仅供比对，遇阙讹请以原书影像为准。</p></div>
+          <p>刻本影印区所收影像取自公藏机构公开资源：国家图书馆·中华古籍资源库藏《重校古文观止善本》六卷书影六幅、中华典藏所示清光绪二十八年善成堂刊本封面，以及自台湾华文电子书库整本取回的《古文观止》民国二十三年新文化书社七版言文对照本（存第三册，全册 214 页）。识文系对影像所作图像识别（VLM-OCR）整理稿，仅供比对，遇阙讹请以原书影像为准。</p></div>
         <div class="card" style="margin-top:14px"><h3>技术</h3>
           <p>纯静态多页站，内容全部外置于 <code>data/*.json</code>，由 <code>assets/js/app.js</code> 按需读取渲染；图表使用 ECharts，落于 <code>assets/js/echarts.min.js</code>。可直接托管于 GitHub Pages。</p></div>
         <div class="card" style="margin-top:14px"><h3>体例参考</h3>
@@ -512,10 +531,11 @@
   async function boot() {
     SITE = await J('site.json');
     await buildNav();
-    [E, V, A, S, G, ER, ED, ON, REL, VERS] = await Promise.all([
+    [E, V, A, S, G, ER, ED, ON, REL, VERS, VAR] = await Promise.all([
       J('essays.json'), J('volumes.json'), J('authors.json'), J('sources.json'),
       J('genres.json'), J('eras.json'), J('editions.json'), J('ontology.json'),
-      J('relations.json').catch(() => ({ edges: [] })), J('versions.json').catch(() => [])
+      J('relations.json').catch(() => ({ edges: [] })), J('versions.json').catch(() => []),
+      J('variants.json').catch(() => ({ items: [], stats: {} }))
     ]);
     const views = { home, ontology, graph, volumes, essays, essay, authors, sources, topics, commentary, editions, facsimile, read, about };
     await (views[PAGE] || home)();
