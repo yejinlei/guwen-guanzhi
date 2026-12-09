@@ -446,9 +446,14 @@
   async function facsimile() {
     const fd = await J('facsimile.json').catch(() => null);
     if (!fd) { mount(`<p class="empty">影印数据尚未录入。</p>`); return; }
+    const loc = (fd.local && fd.local.items) || [];
+    const strip = (bk) => `<div class="fac-strip">${(bk.pages || []).map((p) => `<figure style="display:inline-block;margin:0 10px 12px 0;width:132px;vertical-align:top"><img src="${esc(p.img)}" alt="${esc(bk.name + ' ' + (p.label || ''))}" loading="lazy" style="width:100%;border:1px solid #d8cfbd;background:#fff"><figcaption style="font-size:12px;color:#6b6255;margin-top:4px">${esc(p.label || '')}${p.ocr ? '<br>識文：' + esc(p.ocr) : ''}</figcaption></figure>`).join('')}</div>`;
     mount(`
       ${sec('刻本影印区', 'Facsimile')}
         <p class="section-note">${esc((fd.meta && fd.meta.note) || '收录公版刻本与旧本的扫描影像，与通行本正文对读。')}</p>
+        ${loc.map((bk) => `<div class="fac-book" style="margin-top:18px"><h3>${esc(bk.name)}</h3><p class="section-note">${esc(bk.source || '')}${bk.version ? '　·　' + esc(bk.version) : ''}</p><p>${esc(bk.note || '')}</p>${strip(bk)}</div>`).join('')}
+        ${(fd.local && fd.local.note) ? `<div class="notice">${esc(fd.local.note)}</div>` : ''}
+        <h3 style="margin-top:28px">公藏机构影像入口</h3>
         <div class="fac-grid">${(fd.items || []).map((it) => `<a class="card" href="${esc(it.url)}" target="_blank" rel="noopener"><h3>${esc(it.name)}</h3><p>${esc(it.note || '')}</p><div class="chips"><span class="chip">${esc(it.source || '')}</span><span class="chip">${esc(it.pages || '')}</span></div></a>`).join('')}</div>
         ${(fd.meta && fd.meta.policy) ? `<div class="notice">${esc(fd.meta.policy)}</div>` : ''}
       </section>`);
@@ -494,7 +499,9 @@
     mount(`
       ${sec('关于本站', 'About')}
         <div class="card"><h3>数据来源与版权</h3>
-          <p>《古文观止》正文属公版。本站简体正文以通行本（现代标点）为底本，繁体正文取自 Project Gutenberg 公版电子书（#25225）；注释与译文为本站自撰，不取用任何现代整理本的注释译文原文。</p></div>
+          <p>《古文观止》正文属公版。本站简体正文以通行本（现代标点）为底本，繁体正文取自 Project Gutenberg 公版电子书（#25225）；注释、译文与篇旨评析为本站自撰，不取用任何现代整理本的注释译文原文。</p></div>
+        <div class="card" style="margin-top:14px"><h3>影印与识文</h3>
+          <p>刻本影印区所收书影取自公藏机构公开影像：国家图书馆·中华古籍资源库藏《重校古文观止善本》六卷书影六幅，以及中华典藏所示清光绪二十八年善成堂刊本封面。页下识文系对影像所作图像识别（VLM-OCR）结果，仅供比对，遇阙讹请以原书影像为准。</p></div>
         <div class="card" style="margin-top:14px"><h3>技术</h3>
           <p>纯静态多页站，内容全部外置于 <code>data/*.json</code>，由 <code>assets/js/app.js</code> 按需读取渲染；图表使用 ECharts，落于 <code>assets/js/echarts.min.js</code>。可直接托管于 GitHub Pages。</p></div>
         <div class="card" style="margin-top:14px"><h3>体例参考</h3>
