@@ -1,5 +1,5 @@
 /* 古文观止 · 本体论知识站逻辑层 */
-const FILES = ["ontology","eras","volumes","genres","sources","authors","editions","essays"];
+const FILES = ["ontology","eras","volumes","genres","sources","authors","editions","essays","versions","texts"];
 const DB = {};
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const idx = a => Object.fromEntries(a.map(o => [o.id, o]));
@@ -18,7 +18,7 @@ function route(){
   const [view, id] = raw.split("/");
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.view === (view || "home")));
   const app = document.getElementById("app");
-  const fn = { home, volumes, essays: essaysView, authors: authorsView, graph: graphView, essay: essayView, about }[view] || home;
+  const fn = { home, volumes, essays: essaysView, authors: authorsView, graph: graphView, essay: essayView, versions: versionsView, about }[view] || home;
   fn(app, id);
   scrollTo(0, 0);
 }
@@ -76,10 +76,21 @@ function essaysView(app){
   render();
 }
 
+const VTAB = [["s","简体 · 古诗词网"],["t","繁体 · 古诗词网"],["gw","繁体 · 古腾堡"]];
+
+function toParas(str){
+  const raw = String(str || "").replace(/\r/g, "").trim();
+  if (!raw) return [];
+  let segs = raw.includes("\n") ? raw.split("\n") : raw.split("。").map(x => x ? x + "。" : "");
+  return segs.map(x => x.replace(/\s+/g, " ").trim()).filter(Boolean);
+}
+
 function essayView(app, id){
   const e = DB.essays.find(x => String(x.id) === String(id));
   if (!e) { app.innerHTML = `<p class="note">未找到该篇。</p>`; return; }
   const a = DB.A[e.a], s = DB.S[e.s], g = DB.G[e.g], er = DB.E[e.e], v = DB.V[e.v];
+  const tx = (DB.texts && DB.texts[e.id]) || {};
+  const tabs = VTAB.filter(([k]) => tx[k]);
   app.innerHTML = `
   <div class="art">
     <h2>${esc(e.t)}</h2>
@@ -90,8 +101,33 @@ function essayView(app, id){
       ${er ? `<span class="tag">${esc(er.name)}</span>` : ""}
       ${g ? `<span class="tag">${esc(g.name)}</span>` : ""}
     </div>
-    <p class="note">原文、注释与评点位（接入正文文本后在此渲染）。</p>
+    ${tabs.length ? `<div class="vtabs">${tabs.map(([k, l], i) => `<button class="vtab${i === 0 ? " on" : ""}" data-v="${k}">${l}</button>`).join("")}</div>
+    <div class="text" id="txt"></div>` : `<p class="note">该篇暂未收录正文。</p>`}
     <p class="note">本体关系：本篇属「${esc(v?.category || "")}」，出自《${esc(s?.name || "")}》，作者 ${esc(a?.name || "")}，文体为${esc(g?.name || "")}，时代属${esc(er?.name || "")}。</p>
+  </div>`;
+  const render = k => {
+    const body = toParas(tx[k]).map(p => `<p>${esc(p)}</p>`).join("");
+    document.getElementById("txt").innerHTML = body || `<p class="note">该版本未收录正文。</p>`;
+    document.querySelectorAll(".vtab").forEach(b => b.classList.toggle("on", b.dataset.v === k));
+  };
+  document.querySelectorAll(".vtab").forEach(b => b.addEventListener("click", () => render(b.dataset.v)));
+  if (tabs.length) render(tabs[0][0]);
+}
+
+function versionsView(app){
+  const esc2 = esc;
+  app.innerHTML = `
+  <div class="art">
+    <h2>版本与底本</h2>
+    <p class="note">正文本体以公版简体通行本为主；另收录古腾堡繁体全本与古诗词网简体/繁体对照本用于对校。下列文件均随站发布，可直接下载。</p>
+    <table class="vtable">
+      <thead><tr><th>版本</th><th>字体</th><th>标点</th><th>覆盖</th><th>许可</th><th>文件</th></tr></thead>
+      <tbody>${(DB.versions || []).map(v => `<tr>
+        <td>${esc2(v.name)}</td><td>${esc2(v.charset)}</td><td>${esc2(v.punctuation)}</td>
+        <td>${esc2(v.coverage)}</td><td>${esc2(v.license)}</td>
+        <td><a href="${encodeURI(v.file)}" download>下载</a></td></tr>`).join("")}</tbody>
+    </table>
+    <p class="note">逐篇三路正文（简体/繁体/繁体古本）在每篇详情页内切换查看，数据见 data/texts.json。</p>
   </div>`;
 }
 

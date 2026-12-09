@@ -1,0 +1,54 @@
+[
+ {
+  "id": "gw_gutenberg",
+  "name": "古腾堡公版全本（繁体）",
+  "system": "公版古本原貌",
+  "charset": "繁体",
+  "punctuation": "旧式（无现代标点）",
+  "source": "Project Gutenberg eBook #25225",
+  "year": "清·映雪堂系统",
+  "license": "public-domain",
+  "file": "versions/gutenberg/古文观止_古腾堡繁体全本.txt",
+  "coverage": "222篇（全）",
+  "note": "按卷·篇头可切分为222篇，繁体、无现代标点，最接近古本原貌。"
+ },
+ {
+  "id": "simp_qq",
+  "name": "QQ阅读简体通行本（现代标点）",
+  "system": "现代整理本（简体）",
+  "charset": "简体",
+  "punctuation": "现代标点",
+  "source": "QQ阅读公版免费书 · 吴楚材署名",
+  "year": "现代",
+  "license": "public-domain",
+  "file": "versions/qq_reader/古文观止_QQ阅读简体全本.txt",
+  "coverage": "222篇（12卷12章）",
+  "note": "简体、现代标点，按十二卷分十二章，可直接作网站正文底本。"
+ },
+ {
+  "id": "simp_gushiwen",
+  "name": "古诗词网简体/繁体对照本",
+  "system": "现代整理本（简体＋繁体）",
+  "charset": "简体＋繁体",
+  "punctuation": "现代标点",
+  "source": "gushi.zgjmb.com 古文观止专题",
+  "year": "现代",
+  "license": "public-domain",
+  "file": "versions/gushiwen/古文观止_古诗词网_简体繁体对照222篇.json",
+  "coverage": "222篇（逐篇）",
+  "note": "逐篇给出简体与繁体两版正文，便于逐篇对校。"
+ },
+ {
+  "id": "tadu_alt",
+  "name": "塔读另本（选目不同）",
+  "system": "坊间别本",
+  "charset": "简体",
+  "punctuation": "现代标点",
+  "source": "塔读小说网《古文观止》目录",
+  "year": "现代",
+  "license": "参考",
+  "file": "versions/tadu/古文观止_塔读另本选目122章.json",
+  "coverage": "122章（选目与通行本不同）",
+  "note": "选目含廉颇蔺相如列传、荆轲传、苏武传、长门赋等标准222篇以外篇目，正文为动态加载未收录，仅存目录作版本参考。"
+ }
+]

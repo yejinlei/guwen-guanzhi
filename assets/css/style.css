@@ -30,3 +30,13 @@ footer{text-align:center;color:var(--sub);font-size:.8rem;padding:2rem 0}
 .meta .tag{padding:.1rem .5rem;border:1px solid var(--line);border-radius:1rem;font-size:.78rem;background:#fff}
 #graph{width:100%;height:620px;background:var(--card);border:1px solid var(--line);border-radius:.7rem}
 .note{color:var(--sub);font-size:.85rem}
+.vtabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 1rem;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+.vtab{padding:.3rem .8rem;border:1px solid var(--line);border-radius:1rem;background:#fff;font-family:inherit;font-size:.85rem;color:var(--sub);cursor:pointer}
+.vtab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.text{font-size:1.02rem;line-height:2}
+.text p{margin:0 0 .8rem;text-indent:2em}
+.vtable{width:100%;border-collapse:collapse;font-size:.9rem;margin:.6rem 0}
+.vtable th,.vtable td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+.vtable th{background:#f0ece3;font-weight:600}
+.vtable a{color:var(--accent);text-decoration:underline}
+@media(max-width:640px){.vtable{font-size:.8rem}.vtable th,.vtable td{padding:.3rem}}

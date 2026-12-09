@@ -1,0 +1,44 @@
+{
+ "anthology": "古文观止",
+ "editors": [
+  "吴楚材",
+  "吴调侯"
+ ],
+ "editionBase": "映雪堂本",
+ "versions": [
+  {
+   "id": "gw_gutenberg",
+   "name": "古腾堡公版全本（繁体）",
+   "file": "versions/gutenberg/古文观止_古腾堡繁体全本.txt",
+   "charset": "繁体",
+   "license": "public-domain",
+   "coverage": "222篇（全）"
+  },
+  {
+   "id": "simp_qq",
+   "name": "QQ阅读简体通行本（现代标点）",
+   "file": "versions/qq_reader/古文观止_QQ阅读简体全本.txt",
+   "charset": "简体",
+   "license": "public-domain",
+   "coverage": "222篇（12卷12章）"
+  },
+  {
+   "id": "simp_gushiwen",
+   "name": "古诗词网简体/繁体对照本",
+   "file": "versions/gushiwen/古文观止_古诗词网_简体繁体对照222篇.json",
+   "charset": "简体＋繁体",
+   "license": "public-domain",
+   "coverage": "222篇（逐篇）"
+  },
+  {
+   "id": "tadu_alt",
+   "name": "塔读另本（选目不同）",
+   "file": "versions/tadu/古文观止_塔读另本选目122章.json",
+   "charset": "简体",
+   "license": "参考",
+   "coverage": "122章（选目与通行本不同）"
+  }
+ ],
+ "alignedData": "../data/texts.json",
+ "note": "texts.json 以篇序号(id)为键，存 gw(古腾堡繁体)/s(古诗词网简体)/t(古诗词网繁体) 三路正文。"
+}
