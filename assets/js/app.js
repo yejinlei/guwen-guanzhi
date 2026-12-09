@@ -587,7 +587,7 @@
         </div>
       </div>
 
-      <div class="card rv-body rd-body">
+      <div class="card rd-body">
         <div class="rd-navrow">
           <button id="rd-prev">‹ 上一篇</button>
           <span class="rd-pos" id="rd-pos"></span>
