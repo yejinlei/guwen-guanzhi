@@ -1,35 +1,28 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>《古文观止》深度本体论</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="《古文观止》深度本体论研究站：七轴七层正交本体、十二卷 222 篇、作者谱系与知识图谱。数据外置于 data/*.json，页面按需读取渲染。">
+<title>古文观止深度本体论 · 导论总览</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/echarts.min.js"></script>
 </head>
-<body>
-  <nav class="topnav">
-    <div class="topnav-inner">
-      <a class="topnav-brand" href="#/home">《古文观止》深度本体论</a>
-      <span class="topnav-sub">十二卷 · 222 篇 · 本体论知识库</span>
-      <div class="topnav-links" id="nav">
-        <a href="#/home" data-view="home">导论·总览</a>
-        <a href="#/volumes" data-view="volumes">卷次篇目</a>
-        <a href="#/essays" data-view="essays">篇目检索</a>
-        <a href="#/authors" data-view="authors">作者谱系</a>
-        <a href="#/graph" data-view="graph">本体图谱</a>
-        <a href="#/versions" data-view="versions">版本对照</a>
-        <a href="#/about" data-view="about">本体架构</a>
-      </div>
-    </div>
-  </nav>
+<body data-page="home">
 
-  <main class="main-container" id="app">加载中…</main>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="topnav-brand" href="index.html">古文观止深度本体论<span class="seal">观</span></a>
+    <span class="topnav-sub">七轴七层 · 222 篇 · 数据外置</span>
+    <div class="topnav-links" id="topnav-links"></div>
+  </div>
+</nav>
 
-  <footer class="footer">
-    《古文观止》深度本体论 · 纯静态站 · 数据以 JSON 存储，页面动态渲染 · 底本：映雪堂本
-  </footer>
+<main id="main-content"><div class="loading">正在读取本体数据…</div></main>
 
-  <script src="assets/js/echarts.min.js"></script>
-  <script src="assets/js/app.js"></script>
+<footer id="footer-note"></footer>
+
+<script src="assets/js/app.js"></script>
 </body>
 </html>

@@ -1,27 +1,260 @@
 {
-  "anthology": "古文观止",
-  "editors": ["吴楚材", "吴调侯"],
-  "editionBase": "yingxuetang",
-  "classes": {
-    "Volume":  { "label": "卷",   "file": "volumes.json" },
-    "Essay":   { "label": "篇",   "file": "essays.json" },
-    "Author":  { "label": "作者", "file": "authors.json" },
-    "Source":  { "label": "典籍", "file": "sources.json" },
-    "Era":     { "label": "时代", "file": "eras.json" },
-    "Genre":   { "label": "文体", "file": "genres.json" },
-    "Edition": { "label": "版本", "file": "editions.json" }
+  "meta": {
+    "id": "guwen-guanzhi-ontology",
+    "title": "《古文观止》深度本体论",
+    "subtitle": "Guwen Guanzhi Deep Ontology",
+    "iri": "https://yejinlei.github.io/guwen-guanzhi/gggz#",
+    "prefix": "gggz:",
+    "version": "1.0",
+    "updated": "2026-12-09",
+    "editors": ["吴楚材", "吴调侯"],
+    "editionBase": "映雪堂本",
+    "formalism": "OWL 2 DL 兼容；data/ontology.json 为可执行规范，类与属性可直接映射为 Turtle 序列化产物。",
+    "architecture": "七轴 × 七层 × N 实例（正交本体）",
+    "span": "选文上起《左传》（约前 700 年），下讫明末（1644），历时约二千三百年。",
+    "scope": "以十二卷 222 篇白文为文献基础，覆盖 72 位作者、13 部典籍、18 类文体、8 个时代、8 大主题与二吴评注系统。",
+    "note": "本站以“实体—关系—可视化”为骨架，数据全部外置于 data/*.json，页面只做渲染。"
   },
-  "relations": [
-    "essay.belongsToVolume -> Volume",
-    "essay.derivesFrom -> Source",
-    "author.wrote -> Essay",
-    "essay.era -> Era",
-    "essay.genre -> Genre",
-    "source.era -> Era",
-    "author.era -> Era",
-    "essay.seenInEditions -> Edition[]",
-    "edition.variantOf -> Edition",
-    "essay.themes -> Theme[]",
-    "essay.quotes -> Quote[]"
+  "axes": [
+    {
+      "id": "compilation",
+      "no": "一",
+      "name": "卷次编纂轴",
+      "en": "Compilation Axis",
+      "color": "#2c4a6e",
+      "desc": "十二卷、二百二十二篇，以时代为纲编排，先周秦、次两汉、次六朝唐、次宋、终明，自成一部文章史。",
+      "keyClasses": ["Volume", "Essay", "Edition"],
+      "layerSpan": ["L4"]
+    },
+    {
+      "id": "source",
+      "no": "二",
+      "name": "典籍源流轴",
+      "en": "Source Axis",
+      "color": "#a8322d",
+      "desc": "篇目各有出处，先秦多取经传史子，两汉以下多取史书与别集，出处与文体互为表里。",
+      "keyClasses": ["Source", "Text"],
+      "layerSpan": ["L4"]
+    },
+    {
+      "id": "era",
+      "no": "三",
+      "name": "时代纵轴",
+      "en": "Era Axis",
+      "color": "#4a6741",
+      "desc": "周、战国、秦、汉、六朝、唐、宋、明，纵贯二千三百年，卷次与时代互为表里。",
+      "keyClasses": ["Era"],
+      "layerSpan": ["L4"]
+    },
+    {
+      "id": "figure",
+      "no": "四",
+      "name": "作者谱系轴",
+      "en": "Figure Axis",
+      "color": "#c1913c",
+      "desc": "七十二位作者，自左丘明至张溥；一人之篇、一时之文，师承交游可织成一张文章谱系。",
+      "keyClasses": ["Author", "Character", "Relation"],
+      "layerSpan": ["L3"]
+    },
+    {
+      "id": "genre",
+      "no": "五",
+      "name": "文体形制轴",
+      "en": "Genre Axis",
+      "color": "#7c5a8c",
+      "desc": "十八类文体，上承《文选》分类而趋于实用：论辩、辞令、谏说、奏疏、诏令、表章、书信、序跋、游记、杂记、碑志、传状、祭文、辞赋、檄移、赞序、记事、箴铭。",
+      "keyClasses": ["Genre"],
+      "layerSpan": ["L4"]
+    },
+    {
+      "id": "theme",
+      "no": "六",
+      "name": "主题义理轴",
+      "en": "Theme Axis",
+      "color": "#2e7d78",
+      "desc": "文章之骨在义理：谏诤纳善、兴亡之鉴、忠孝气节、隐逸自适、为学问道、山水游观、哀祭伤逝、辞令之美。",
+      "keyClasses": ["Theme", "Quote"],
+      "layerSpan": ["L1"]
+    },
+    {
+      "id": "commentary",
+      "no": "七",
+      "name": "评点轴",
+      "en": "Commentary Axis",
+      "color": "#8a5a44",
+      "desc": "《古文观止》本为评注本，二吴夹注旁批与篇末总评是其体例本色；历代评点（林云铭《古文析义》、金圣叹、余诚、过珙等）与之汇为一轴。",
+      "keyClasses": ["Commentator", "Commentary"],
+      "layerSpan": ["L2"]
+    }
+  ],
+  "layers": [
+    {
+      "id": "L0",
+      "name": "元模型层",
+      "en": "Metamodel",
+      "desc": "轴、层、类、属性与受控词表自身的定义，本体在本层描述自己。",
+      "covers": ["axes", "layers", "classes", "objectProperties", "datatypeProperties", "vocabularies"]
+    },
+    {
+      "id": "L1",
+      "name": "义理层",
+      "en": "Doctrine",
+      "desc": "编选旨趣与文章义理：“观止”之名的选家眼光，八大主题与名句所载的道理。",
+      "covers": ["Theme", "Quote"]
+    },
+    {
+      "id": "L2",
+      "name": "论断层",
+      "en": "Assertion",
+      "desc": "二吴评注与历代评点，逐条注明评家、位置与出处。",
+      "covers": ["Commentator", "Commentary"]
+    },
+    {
+      "id": "L3",
+      "name": "谱系层",
+      "en": "Genealogy",
+      "desc": "作者谱系、篇中人物、地理与关系网络：师承、交游、君臣、敌友。",
+      "covers": ["Author", "Character", "Place", "Relation"]
+    },
+    {
+      "id": "L4",
+      "name": "文献层",
+      "en": "Document",
+      "desc": "版本源流、卷次、篇目、典籍出处、文体与语料文本——本体所依据的原始文献。",
+      "covers": ["Volume", "Essay", "Source", "Genre", "Era", "Edition", "Text"]
+    },
+    {
+      "id": "L5",
+      "name": "篇章层",
+      "en": "TextUnit",
+      "desc": "篇的结构单元（段）、所涉事件与场景——谏诤、战争、宴集、行旅、祭吊。",
+      "covers": ["Segment", "Event"]
+    },
+    {
+      "id": "L6",
+      "name": "外延层",
+      "en": "Extension",
+      "desc": "选本之外的流布与影响：版本传刻、评点史、现代研究与教学传播。",
+      "covers": ["Edition", "Commentary"]
+    }
+  ],
+  "classes": [
+    { "id": "Volume", "label": "卷", "layer": "L4", "axis": "compilation", "note": "卷一至卷十二，以时代为纲的编纂单位。" },
+    { "id": "Essay", "label": "篇", "layer": "L4", "axis": "compilation", "note": "全站第一公民，222 篇，每篇一个独立实例。" },
+    { "id": "Author", "label": "作者", "layer": "L3", "axis": "figure", "note": "篇目的作者，72 位，自左丘明至张溥。" },
+    { "id": "Source", "label": "典籍", "layer": "L4", "axis": "source", "note": "篇目所出的书：经传、史书、总集、别集。" },
+    { "id": "Era", "label": "时代", "layer": "L4", "axis": "era", "note": "周、战国、秦、汉、六朝、唐、宋、明。" },
+    { "id": "Genre", "label": "文体", "layer": "L4", "axis": "genre", "note": "受控词表：论辩、辞令、谏说、奏疏等 18 类。" },
+    { "id": "Theme", "label": "主题", "layer": "L1", "axis": "theme", "note": "由文章义理生发的八大主题。" },
+    { "id": "Quote", "label": "名句", "layer": "L1", "axis": "theme", "note": "篇中警句与成语之源，可跨篇检索。" },
+    { "id": "Character", "label": "人物", "layer": "L3", "axis": "figure", "note": "篇中登场的历史人物与虚构形象。" },
+    { "id": "Place", "label": "地点", "layer": "L3", "axis": "figure", "note": "先秦列国与后世州郡地名。" },
+    { "id": "Event", "label": "事件", "layer": "L5", "axis": "compilation", "note": "推动篇章的事件与场景，如盟会、战事、谏诤、行旅。" },
+    { "id": "Commentator", "label": "评家", "layer": "L2", "axis": "commentary", "note": "二吴（吴楚材、吴调侯）与历代评点者。" },
+    { "id": "Commentary", "label": "评点", "layer": "L2", "axis": "commentary", "note": "一条评点文本，按评家、篇次与位置（夹批 / 旁批 / 篇末总评）结构化。" },
+    { "id": "Edition", "label": "版本", "layer": "L4", "axis": "compilation", "note": "自清刻至现代整理本的版本节点。" },
+    { "id": "Text", "label": "文本", "layer": "L4", "axis": "source", "note": "本体所依据的具体数字文本，如通行本、古腾堡本。" },
+    { "id": "Segment", "label": "篇段", "layer": "L5", "axis": "compilation", "note": "篇的自然段单元，用于逐段注释与对照。" }
+  ],
+  "objectProperties": [
+    { "id": "essayVolume", "name": "篇—卷", "en": "essayVolume", "dom": "Essay", "range": "Volume", "layer": "L4", "items": ["属于"] },
+    { "id": "essaySource", "name": "篇—典籍", "en": "essaySource", "dom": "Essay", "range": "Source", "layer": "L4", "items": ["出自"] },
+    { "id": "essayAuthor", "name": "篇—作者", "en": "essayAuthor", "dom": "Essay", "range": "Author", "layer": "L3", "items": ["作者"] },
+    { "id": "essayGenre", "name": "篇—文体", "en": "essayGenre", "dom": "Essay", "range": "Genre", "layer": "L4", "items": ["文体"] },
+    { "id": "essayEra", "name": "篇—时代", "en": "essayEra", "dom": "Essay", "range": "Era", "layer": "L4", "items": ["时代"] },
+    { "id": "essayTheme", "name": "篇—主题", "en": "essayTheme", "dom": "Essay", "range": "Theme", "layer": "L1", "items": ["主题"] },
+    { "id": "essayCharacter", "name": "篇—人物", "en": "essayCharacter", "dom": "Essay", "range": "Character", "layer": "L3", "items": ["涉及", "主人公", "配角"] },
+    { "id": "essayPlace", "name": "篇—地点", "en": "essayPlace", "dom": "Essay", "range": "Place", "layer": "L3", "items": ["涉及", "发生地"] },
+    { "id": "essayQuote", "name": "篇—名句", "en": "essayQuote", "dom": "Essay", "range": "Quote", "layer": "L1", "items": ["含"] },
+    { "id": "commentaryEssay", "name": "评点—篇", "en": "commentaryEssay", "dom": "Commentary", "range": "Essay", "layer": "L2", "items": ["评"] }
+  ],
+  "datatypeProperties": [
+    { "id": "title", "name": "篇名", "en": "title", "dom": "Essay", "range": "string" },
+    { "id": "order", "name": "次第", "en": "order", "dom": "Essay", "range": "integer" },
+    { "id": "sequence", "name": "序", "en": "sequence", "dom": "Era", "range": "integer" },
+    { "id": "dynasty", "name": "朝代", "en": "dynasty", "dom": "Author", "range": "string" },
+    { "id": "count", "name": "篇数", "en": "count", "dom": "Author", "range": "integer" },
+    { "id": "text", "name": "正文", "en": "text", "dom": "Text", "range": "string" },
+    { "id": "position", "name": "评点位置", "en": "position", "dom": "Commentary", "range": "string" },
+    { "id": "year", "name": "年代", "en": "year", "dom": "Edition", "range": "string" }
+  ],
+  "vocabularies": {
+    "genreType": {
+      "label": "文体类型（十八类）",
+      "desc": "上承《文选》分类而趋于实用，以功能与形制为准。",
+      "terms": [
+        { "id": "lunbian", "label": "论辩" }, { "id": "ciling", "label": "辞令" },
+        { "id": "jianshuo", "label": "谏说" }, { "id": "zoushu", "label": "奏疏" },
+        { "id": "zhaoling", "label": "诏令" }, { "id": "biao", "label": "表章" },
+        { "id": "shuxin", "label": "书信" }, { "id": "xuba", "label": "序跋" },
+        { "id": "youji", "label": "游记" }, { "id": "zaji", "label": "杂记" },
+        { "id": "beizhi", "label": "碑志" }, { "id": "zhuanzhuang", "label": "传状" },
+        { "id": "jiwen", "label": "祭文" }, { "id": "cifu", "label": "辞赋" },
+        { "id": "xiyi", "label": "檄移" }, { "id": "zanci", "label": "赞序" },
+        { "id": "jishi", "label": "记事" }, { "id": "ming", "label": "箴铭" }
+      ]
+    },
+    "eraSeq": {
+      "label": "时代序（八段）",
+      "desc": "选文所历时代，按先后编号。",
+      "terms": [
+        { "id": "zhou", "label": "周" }, { "id": "zhanguo", "label": "战国" },
+        { "id": "qin", "label": "秦" }, { "id": "han", "label": "汉" },
+        { "id": "liuchao", "label": "六朝" }, { "id": "tang", "label": "唐" },
+        { "id": "song", "label": "宋" }, { "id": "ming", "label": "明" }
+      ]
+    },
+    "themeAxis": {
+      "label": "主题（八轴）",
+      "desc": "由文章义理归并的八类主题。",
+      "terms": [
+        { "id": "jiansheng", "label": "谏诤纳善", "color": "#a8322d" },
+        { "id": "xingwang", "label": "兴亡之鉴", "color": "#2c4a6e" },
+        { "id": "zhongxiao", "label": "忠孝气节", "color": "#4a6741" },
+        { "id": "yinyi", "label": "隐逸自适", "color": "#c1913c" },
+        { "id": "weixue", "label": "为学问道", "color": "#2e7d78" },
+        { "id": "shanshui", "label": "山水游观", "color": "#7c5a8c" },
+        { "id": "aiji", "label": "哀祭伤逝", "color": "#8a5a44" },
+        { "id": "cilingmei", "label": "辞令之美", "color": "#3d7a8a" }
+      ]
+    },
+    "figureType": {
+      "label": "作者身份",
+      "desc": "按作者在文章史中的位置归类。",
+      "terms": [
+        { "id": "bianxuan", "label": "编选者" }, { "id": "shijia", "label": "史家" },
+        { "id": "cifujia", "label": "辞赋家" }, { "id": "guwen", "label": "古文家" },
+        { "id": "shiren", "label": "诗人" }, { "id": "lixue", "label": "理学家" },
+        { "id": "zhengzhi", "label": "政治家" }, { "id": "yinshi", "label": "隐士" }
+      ]
+    },
+    "commentaryPos": {
+      "label": "评点位置",
+      "desc": "评点在篇中的位置类型。",
+      "terms": [
+        { "id": "jiabo", "label": "夹批" }, { "id": "pangpi", "label": "旁批" },
+        { "id": "meipi", "label": "眉批" }, { "id": "zongping", "label": "篇末总评" },
+        { "id": "tijie", "label": "题解" }
+      ]
+    },
+    "editionSys": {
+      "label": "版本系统",
+      "desc": "清刻至现代整理的版本谱系。",
+      "terms": [
+        { "id": "erwu", "label": "二吴序本" }, { "id": "wuxingzuo", "label": "吴兴祚序本" },
+        { "id": "fangke", "label": "坊刻本" }, { "id": "xiandai", "label": "现代整理本" }
+      ]
+    }
+  },
+  "triples": [
+    { "s": "郑伯克段于鄢", "p": "出自", "o": "左传", "axis": "source", "note": "卷一第一 篇" },
+    { "s": "韩愈", "p": "作者", "o": "师说", "axis": "figure", "note": "卷八" },
+    { "s": "苏轼", "p": "作者", "o": "前赤壁赋", "axis": "figure", "note": "卷十一" },
+    { "s": "岳阳楼记", "p": "主题", "o": "兴亡之鉴", "axis": "theme" },
+    { "s": "岳阳楼记", "p": "含", "o": "先天下之忧而忧，后天下之乐而乐", "axis": "theme" },
+    { "s": "滕王阁序", "p": "文体", "o": "序跋", "axis": "genre" },
+    { "s": "烛之武退秦师", "p": "涉及", "o": "郑国", "axis": "space" },
+    { "s": "前赤壁赋", "p": "涉及", "o": "黄州", "axis": "space" },
+    { "s": "出师表", "p": "评", "o": "二吴评注", "axis": "commentary" }
   ]
 }
