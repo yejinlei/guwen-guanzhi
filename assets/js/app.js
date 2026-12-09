@@ -521,37 +521,225 @@
 
   /* ================= 全文阅读 ================= */
   async function read() {
-    TX = await J('texts.json');
-    const idx = await J('reader/index.json').catch(() => null);
+    const TIDX = await J('text/index.json');          // 17KB 轻量定位/检索索引
+    const RIDX = await J('reader/index.json').catch(() => null);
+    const items = TIDX.items;
+    const amap = Object.fromEntries(items.map((o) => [o.id, o]));
+    const state = {
+      id: parseInt(new URLSearchParams(location.search).get('id'), 10) || 1,
+      mode: 'dual',          // jian | fan | baihua | dual
+      notes: false, appr: false, varr: false,
+      vol: null, kw: ''
+    };
+    state.id = Math.min(items.length, Math.max(1, state.id));
+    const volCache = {};
+    const rdCache = {};
+    const getVol = async (n) => { if (!volCache[n]) volCache[n] = await J('text/vol' + String(n).padStart(2, '0') + '.json'); return volCache[n]; };
+    const volNoOf = (id) => { const o = amap[id]; const i = V.findIndex((v) => v.id === o.v); return i + 1; };
+    const getReader = async (id) => { const k = String(id).padStart(3, '0'); if (!rdCache[k]) rdCache[k] = await J('reader/' + k + '.json').catch(() => null); return rdCache[k]; };
+
+    const volItems = (vid) => items.filter((o) => o.v === vid);
+    const chapOpts = V.map((v) =>
+      `<optgroup label="${esc(v.name + ' · ' + v.category)}">` +
+      volItems(v.id).map((o) => `<option value="${o.id}">${String(o.id).padStart(3, '0')}　${esc(o.t)}</option>`).join('') +
+      `</optgroup>`).join('');
+    const tab = (mode, label) => `<button class="rd-tab" data-mode="${mode}">${esc(label)}</button>`;
+
     mount(`
-      ${sec('全文阅读', 'Reader')}
-        <p class="section-note">左栏按十二卷列出 222 篇，点篇名即在右栏读白文；可在“简体通行本”与“繁体古腾堡本”之间切换对读。逐篇注释与译文按卷分批录入，现已录入 ${(idx && idx.meta && idx.meta.done) || 0} 篇，连同篇旨评析与本体关系，点“进入精读页”即可查看。</p>
-        <div class="reader">
-          <div class="reader-nav" id="rnav"></div>
-          <div class="reader-main">
-            <h3 id="rTitle"></h3><div class="src" id="rSrc"></div>
-            <div class="reader-tools">
-              <button class="btn" data-v="qq" aria-pressed="true">简体 · 通行本</button>
-              <button class="btn" data-v="gw" aria-pressed="false">繁体 · 古腾堡本</button>
-              <a class="btn" id="rLink" href="essay.html?id=1">进入精读页</a>
-            </div>
-            <div class="txt" id="rBody"></div>
+      ${sec('版本阅读', 'Reader')}
+      <p class="section-note">十二卷 222 篇分层阅读：正文可在简体、繁体、白话、简白对照间切换；学习层挂字词注解与篇旨评析，研究层附简繁异文校勘。正文按卷外置于 <code>data/text/</code>，注释译文外置于 <code>data/reader/</code>，全部按需读取。</p>
+
+      <div class="card rd-layers">
+        <div class="rd-line">
+          <span class="rd-grp">正文（单选）</span>
+          <div class="rd-tabs" id="rd-modes">
+            ${tab('jian', '简体')}${tab('fan', '繁体')}${tab('baihua', '白话')}${tab('dual', '简白对照')}
           </div>
         </div>
+        <div class="rd-line">
+          <span class="rd-grp study">学习层 · 面向初学者</span>
+          <div class="rd-tabs">
+            <button class="rd-tab" data-layer="notes">字词注解</button>
+            <button class="rd-tab" data-layer="appr">篇旨评析</button>
+          </div>
+        </div>
+        <div class="rd-line">
+          <span class="rd-grp research">研究层 · 面向研究者</span>
+          <div class="rd-tabs">
+            <button class="rd-tab" data-layer="varr">简繁异文校勘</button>
+            <button class="rd-tab" disabled title="二吴评点库建设中，敬请期待">二吴夹批眉批</button>
+            <button class="rd-tab" disabled title="历代汇评建设中，敬请期待">历代汇评</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card rd-find">
+        <div class="rd-findrow">
+          <div class="rd-search"><input id="rd-kw" type="search" placeholder="全书 222 篇实时检索（篇名 / 作者 / 出处 / 正文）"></div>
+          <label class="rd-jump">全书书目：
+            <select id="rd-jump"><option value="">— 选择卷·篇，直接跳转 —</option>${chapOpts}</select>
+          </label>
+        </div>
+        <div class="rd-result" id="rd-result"></div>
+        <div class="rd-result-list" id="rd-hits" style="display:none"></div>
+        <div class="rd-vols" id="rd-vols">
+          ${V.map((v) => `<button class="rd-vol" data-v="${esc(v.id)}">${esc(v.name)}<small> ${v.category}</small>（${volItems(v.id).length}）</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="card rv-body rd-body">
+        <div class="rd-navrow">
+          <button id="rd-prev">‹ 上一篇</button>
+          <span class="rd-pos" id="rd-pos"></span>
+          <span style="display:flex;gap:8px">
+            <button id="rd-essay">进入精读页</button>
+            <button id="rd-next">下一篇 ›</button>
+          </span>
+        </div>
+        <div class="rd-title" id="rd-title"></div>
+        <div class="rd-src" id="rd-src"></div>
+        <div id="rd-content"><div class="rd-loading">正在读取正文…</div></div>
+      </div>
       </section>`);
-    let cur = 1, ver = 'qq';
-    $('#rnav').innerHTML = V.map((v) => `<div style="padding:6px 8px;color:#8a8072;font-size:12px;letter-spacing:.1em">${esc(v.name)}　${esc(v.category)}</div>` +
-      E.filter((e) => e.v === v.id).map((e) => `<button data-id="${e.id}">${esc(e.t)}</button>`).join('')).join('');
-    const show = () => {
-      const e = E.find((x) => x.id === cur); const t = TX[String(cur)] || {};
-      $('#rTitle').textContent = e.t; $('#rSrc').textContent = (t.src || '') + '　·　' + (ver === 'qq' ? '简体通行本' : '繁体古腾堡本');
-      $('#rBody').innerHTML = (t[ver] || '').split('\n').map((p) => `<p>${esc(p)}</p>`).join('');
-      $('#rLink').href = 'essay.html?id=' + cur;
-      $$('#rnav button').forEach((b) => b.classList.toggle('active', String(cur) === b.dataset.id));
+
+    const paras = (s) => String(s || '').split('\n').map((p) => p.trim()).filter(Boolean)
+      .map((p) => `<p class="rd-p">${esc(p)}</p>`).join('');
+
+    async function getTextItem(id) {
+      const n = volNoOf(id);
+      const vol = await getVol(n);
+      return vol.items.find((o) => o.id === id);
+    }
+
+    // 正文命中检索：懒加载全部 12 卷并缓存
+    let fullPromise = null;
+    const loadAll = () => {
+      if (!fullPromise) fullPromise = Promise.all(V.map((_, i) => getVol(i + 1)));
+      return fullPromise;
     };
-    $('#rnav').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-id]'); if (!b) return; cur = Number(b.dataset.id); show(); window.scrollTo(0, 0); });
-    $$('.reader-main button[data-v]').forEach((b) => b.addEventListener('click', () => { ver = b.dataset.v; $$('.reader-main button[data-v]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); show(); }));
-    show();
+
+    async function render() {
+      const meta = amap[state.id];
+      $('#rd-title').textContent = meta.t;
+      $('#rd-src').textContent = `${meta.src || ''}　·　${meta.a || ''}`;
+      $('#rd-pos').textContent = `第 ${state.id} / ${items.length} 篇`;
+      $('#rd-jump').value = String(state.id);
+      $('#rd-essay').onclick = () => { location.href = 'essay.html?id=' + state.id; };
+      $$('#rd-modes .rd-tab').forEach((b) => b.classList.toggle('on', b.dataset.mode === state.mode));
+      $$('.rd-tab[data-layer]').forEach((b) => {
+        const L = b.dataset.layer;
+        b.classList.toggle('on', !!state[L]);
+      });
+      $('#rd-vols').querySelectorAll('.rd-vol').forEach((b) =>
+        b.classList.toggle('on', state.vol && volItems(b.dataset.v).some((o) => o.id === state.id)));
+
+      const it = await getTextItem(state.id);
+      const rd = await getReader(state.id);
+      let html = '';
+      if (state.mode === 'dual') {
+        html += `<div class="rd-cols dual">
+          <div class="pane"><h5>简体 · 通行本</h5>${paras(it.qq)}</div>
+          <div class="pane baihua"><h5>白话译文</h5>${paras(rd && rd.translation ? rd.translation.join('\n') : '本篇白话译文待补。')}</div>
+        </div>`;
+      } else if (state.mode === 'jian') {
+        html += `<div class="rd-cols"><div class="pane">${paras(it.qq)}</div></div>`;
+      } else if (state.mode === 'fan') {
+        html += `<div class="rd-cols"><div class="pane trad">${paras(it.gw)}</div></div>`;
+      } else {
+        html += `<div class="rd-cols"><div class="pane baihua">${paras(rd && rd.translation ? rd.translation.join('\n') : '本篇白话译文待补。')}</div></div>`;
+      }
+
+      if (state.notes) {
+        const notes = rd && rd.notes ? rd.notes : [];
+        html += `<hr class="rd-divider"><div class="rd-block"><h4>字词注解 · ${notes.length} 条</h4>
+          ${notes.length ? `<div class="rd-notes">${notes.map((n) => `<div class="rd-note">${esc(n)}</div>`).join('')}</div>` : '<p class="rd-loading">本篇注解待补。</p>'}
+        </div>`;
+      }
+      if (state.appr) {
+        html += `<hr class="rd-divider"><div class="rd-block"><h4>篇旨评析</h4>
+          <div class="rd-appr">${esc(rd && rd.appreciation ? rd.appreciation.join('\n\n') : '本篇评析待补。')}</div></div>`;
+      }
+      if (state.varr) {
+        html += `<hr class="rd-divider"><div class="rd-block"><h4>简繁异文校勘</h4><div id="rd-varbox"><div class="rd-loading">点此展开逐字异文 <button class="rd-vartab" id="rd-varbtn">加载 ${meta.t} 异文</button></div></div></div>`;
+      }
+      $('#rd-content').innerHTML = html;
+      const vb = $('#rd-varbtn');
+      if (vb) vb.onclick = async () => {
+        const vr = await J('variants/' + String(state.id).padStart(3, '0') + '.json').catch(() => null);
+        const box = $('#rd-varbox');
+        if (!vr || !vr.diffs || !vr.diffs.length) { box.innerHTML = '<p class="rd-loading">本篇无异文记录。</p>'; return; }
+        box.innerHTML = `<p class="rd-result">简体通行本与繁体古腾堡本对校，共 <b>${vr.diffs.length}</b> 处。</p>
+          <table><thead><tr><th>类型</th><th>简体本</th><th>繁体本</th><th>上下文</th></tr></thead><tbody>
+          ${vr.diffs.map((d) => `<tr><td>${esc(d.type)}</td><td>${esc(d.qq || '—')}</td><td>${esc(d.gw || '—')}</td><td style="font-family:var(--serif);color:var(--ink-3)">${esc(d.ctx || '')}</td></tr>`).join('')}
+          </tbody></table>`;
+      };
+    }
+
+    function go(id) {
+      state.id = Math.min(items.length, Math.max(1, id));
+      history.replaceState(null, '', 'read.html?id=' + state.id);
+      render(); window.scrollTo({ top: 0 });
+    }
+
+    $('#rd-prev').onclick = () => go(state.id - 1);
+    $('#rd-next').onclick = () => go(state.id + 1);
+    $('#rd-jump').onchange = (e) => { if (e.target.value) go(+e.target.value); };
+    $('#rd-modes').onclick = (e) => { const b = e.target.closest('.rd-tab'); if (!b) return; state.mode = b.dataset.mode; render(); };
+    $$('.rd-tab[data-layer]').forEach((b) => b.onclick = () => { state[b.dataset.layer] = !state[b.dataset.layer]; render(); });
+
+    // 卷标签云：点卷即在检索区列出该卷篇目
+    $('#rd-vols').onclick = (e) => {
+      const b = e.target.closest('.rd-vol'); if (!b) return;
+      const vid = b.dataset.v;
+      if (state.vol === vid) { state.vol = null; $('#rd-hits').style.display = 'none'; $('#rd-result').textContent = ''; render(); return; }
+      state.vol = vid;
+      const list = volItems(vid);
+      const vn = V.find((x) => x.id === vid);
+      $('#rd-result').innerHTML = `${esc(vn.name)} · ${esc(vn.category)}，共 <b>${list.length}</b> 篇，点篇目名跳转：`;
+      $('#rd-hits').innerHTML = list.map((o) =>
+        `<button class="rd-hit" data-id="${o.id}"><span class="hmeta">${String(o.id).padStart(3, '0')}</span><span>${esc(o.t)}</span><span class="hsnip">${esc(o.a || '')} · ${esc(o.src || '')}</span></button>`).join('');
+      $('#rd-hits').style.display = 'flex';
+      render();
+    };
+
+    // 实时检索：先匹配轻量索引（篇名/作者/出处），输入正文词时懒加载全书
+    let searchTimer = null;
+    $('#rd-kw').oninput = (e) => {
+      clearTimeout(searchTimer);
+      const kw = e.target.value.trim(); state.kw = kw;
+      if (!kw) { $('#rd-hits').style.display = 'none'; $('#rd-result').textContent = ''; return; }
+      $('#rd-result').innerHTML = '正在检索…';
+      searchTimer = setTimeout(async () => {
+        const q = kw.toLowerCase();
+        const light = items.filter((o) =>
+          o.t.toLowerCase().includes(q) || (o.a || '').toLowerCase().includes(q) || (o.src || '').toLowerCase().includes(q));
+        let hits = light.map((o) => ({ o, snip: (o.a || '') + ' · ' + (o.src || '') }));
+        // 轻量未命中或可能在正文中：加载全书正文再匹配（仅前 60 条）
+        if (hits.length < 30) {
+          const vols = await loadAll();
+          const seen = new Set(hits.map((h) => h.o.id));
+          for (const vol of vols) for (const it of vol.items) {
+            if (seen.has(it.id)) continue;
+            const body = (it.qq || '');
+            const at = body.toLowerCase().indexOf(q);
+            if (at >= 0) { hits.push({ o: { id: it.id, t: it.t, a: it.a, src: it.src, v: '' }, snip: '…' + body.slice(Math.max(0, at - 12), at + kw.length + 16) + '…' }); seen.add(it.id); }
+            if (hits.length >= 60) break;
+          }
+        }
+        hits.sort((x, y) => x.o.id - y.o.id);
+        $('#rd-result').innerHTML = `“${esc(kw)}” 命中 <b>${hits.length}</b>${hits.length >= 60 ? '（仅显示前 60 条）' : ''} 篇`;
+        $('#rd-hits').innerHTML = hits.length ? hits.map((h) =>
+          `<button class="rd-hit" data-id="${h.o.id}"><span class="hmeta">${String(h.o.id).padStart(3, '0')}</span><span>${esc(h.o.t)}</span><span class="hsnip">${esc(h.snip || '')}</span></button>`).join('')
+          : '<div class="rd-loading" style="border:none">未找到匹配篇目</div>';
+        $('#rd-hits').style.display = 'flex';
+      }, 220);
+    };
+    $('#rd-hits').addEventListener('click', (e) => {
+      const b = e.target.closest('.rd-hit'); if (!b) return;
+      state.vol = null; go(+b.dataset.id);
+    });
+
+    render();
   }
 
   /* ================= 关于 ================= */
