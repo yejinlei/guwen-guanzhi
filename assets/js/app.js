@@ -23,15 +23,43 @@
   let SITE, E, V, A, S, G, ER, ED, ON, REL, TX, VERS, VAR;
   const PAGE = document.body.dataset.page || 'home';
 
+  // 子页面 → 所属顶级大项（与世说新语站六大菜单对齐）
+  const PAGE2TOP = {
+    home: 'home', ontology: 'ontology', topics: 'topics',
+    read: 'read', essays: 'read', essay: 'read', facsimile: 'read', editions: 'read',
+    graph: 'graph', volumes: 'graph', authors: 'graph', sources: 'graph',
+    research: 'research', commentary: 'research', about: 'research'
+  };
+  // 子页面 → 所属子标签组
+  const PAGE2GROUP = {
+    read: 'read', essays: 'read', essay: 'read', facsimile: 'read', editions: 'read',
+    graph: 'graph', volumes: 'graph', authors: 'graph', sources: 'graph',
+    research: 'research', commentary: 'research', about: 'research'
+  };
+
   async function buildNav() {
     const cur = PAGE;
+    const topKey = PAGE2TOP[cur] || cur;
     const box = $('#topnav-links');
     if (box) box.innerHTML = SITE.nav.map((n) =>
-      `<a href="${n.href}"${n.key === cur ? ' class="active"' : ''}>${esc(n.label)}</a>`).join('');
-    const label = (SITE.nav.find((n) => n.key === cur) || {}).label;
+      `<a href="${n.href}"${n.key === topKey ? ' class="active"' : ''}>${esc(n.label)}</a>`).join('');
+    const label = (SITE.nav.find((n) => n.key === topKey) || {}).label;
     if (label) document.title = SITE.meta.title + '深度本体论 · ' + label;
     const ft = $('#footer-note');
-    if (ft) ft.innerHTML = `纯静态站 · 内容由 <code>data/*.json</code> 按需读取渲染，未写入网页<br>《古文观止》公版文本 · 清·吴楚材 吴调侯 编 · 底本 ${esc(SITE.meta.editionBase)} · 体例参照 yejinlei 数字园林“一册一山河”`;
+    if (ft) ft.innerHTML = `纯静态站 · 内容由 <code>data/*.json</code> 按需读取渲染，未写入网页 · <a href="about.html">关于本站</a><br>《古文观止》公版文本 · 清·吴楚材 吴调侯 编 · 底本 ${esc(SITE.meta.editionBase)} · 体例参照 yejinlei 数字园林“一册一山河”`;
+  }
+
+  // 在主内容顶部插入所属大项的子标签栏（被合并页面借此切换）
+  function buildSubnav() {
+    const gk = PAGE2GROUP[PAGE];
+    const grp = gk && SITE.groups ? SITE.groups[gk] : null;
+    if (!grp || !grp.items || !grp.items.length) return;
+    const bar = document.createElement('div');
+    bar.className = 'subnav';
+    bar.innerHTML = grp.items.map((it) =>
+      `<a href="${it.href}"${it.key === PAGE ? ' class="active"' : ''}>${esc(it.label)}</a>`).join('');
+    const m = $('#main-content');
+    if (m) m.insertBefore(bar, m.firstChild);
   }
 
   function mkChart(id, opt) {
@@ -85,15 +113,13 @@
         ${chartBox('chEra', 300)}
       </section>
       ${sec('四、站点结构', 'Architecture')}
-        <div class="grid g4">
-          ${[['本体架构', 'ontology.html', '七轴七层、16 类实体、对象属性与受控词表'],
-             ['知识图谱', 'graph.html', '篇—卷—作者—典籍—时代—文体 的关系网络'],
-             ['卷次结构', 'volumes.html', '十二卷与 222 篇的编次'],
-             ['篇目检索', 'essays.html', '按卷 / 时代 / 文体 / 作者四维筛选'],
-             ['作者谱系', 'authors.html', '72 位作者与师承交游'],
-             ['典籍源流', 'sources.html', '13 部典籍与其所出篇目'],
-             ['主题分析', 'topics.html', '八大主题与名句'],
-             ['版本谱系', 'editions.html', '清刻至现代整理的版本节点']]
+        <div class="grid g3">
+          ${[['版本阅读', 'read.html', '全文 222 篇对读 · 篇目检索 · 刻本影印 · 版本谱系与异文'],
+             ['本体图谱', 'graph.html', '篇—卷—作者—典籍—时代—文体 的关系网络，及卷次、作者、典籍各轴'],
+             ['本体架构', 'ontology.html', '七轴七层、16 类实体、对象属性与受控词表'],
+             ['学术研究', 'research.html', '二吴评注体例与历代评点，及本站数据来源与版权说明'],
+             ['专题深研', 'topics.html', '八大主题归类与各主题下的名篇'],
+             ['篇目检索', 'essays.html', '按卷 / 时代 / 文体 / 作者四维筛选，进入逐篇精读']]
             .map(([t, h, d]) => `<a class="card" href="${h}"><h3>${esc(t)}</h3><p>${esc(d)}</p></a>`).join('')}
         </div>
       </section>`);
@@ -552,8 +578,9 @@
       J('relations.json').catch(() => ({ edges: [] })), J('versions.json').catch(() => []),
       J('variants/index.json').catch(() => ({ items: [], stats: {} }))
     ]);
-    const views = { home, ontology, graph, volumes, essays, essay, authors, sources, topics, commentary, editions, facsimile, read, about };
+    const views = { home, ontology, graph, volumes, essays, essay, authors, sources, topics, commentary, research: commentary, editions, facsimile, read, about };
     await (views[PAGE] || home)();
+    buildSubnav();
   }
   boot().catch((err) => mount(`<div class="card"><h3>数据加载失败</h3><p>${esc(err.message)}。请通过本地服务器访问（如 <code>python3 -m http.server</code>），不要直接双击打开 HTML 文件。</p></div>`));
 })();

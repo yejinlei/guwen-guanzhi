@@ -151,64 +151,93 @@
    "label": "导论·总览"
   },
   {
+   "href": "read.html",
+   "key": "read",
+   "label": "版本阅读"
+  },
+  {
+   "href": "graph.html",
+   "key": "graph",
+   "label": "本体图谱"
+  },
+  {
    "href": "ontology.html",
    "key": "ontology",
    "label": "本体架构"
   },
   {
-   "href": "graph.html",
-   "key": "graph",
-   "label": "知识图谱"
-  },
-  {
-   "href": "volumes.html",
-   "key": "volumes",
-   "label": "卷次结构"
-  },
-  {
-   "href": "essays.html",
-   "key": "essays",
-   "label": "篇目检索"
-  },
-  {
-   "href": "authors.html",
-   "key": "authors",
-   "label": "作者谱系"
-  },
-  {
-   "href": "sources.html",
-   "key": "sources",
-   "label": "典籍源流"
+   "href": "research.html",
+   "key": "research",
+   "label": "学术研究"
   },
   {
    "href": "topics.html",
    "key": "topics",
-   "label": "主题分析"
-  },
-  {
-   "href": "commentary.html",
-   "key": "commentary",
-   "label": "评点研究"
-  },
-  {
-   "href": "editions.html",
-   "key": "editions",
-   "label": "版本谱系"
-  },
-  {
-   "href": "facsimile.html",
-   "key": "facsimile",
-   "label": "影印区"
-  },
-  {
-   "href": "read.html",
-   "key": "read",
-   "label": "全文阅读"
-  },
-  {
-   "href": "about.html",
-   "key": "about",
-   "label": "关于本站"
+   "label": "专题深研"
   }
- ]
+ ],
+ "groups": {
+  "read": {
+   "items": [
+    {
+     "key": "read",
+     "href": "read.html",
+     "label": "全文阅读"
+    },
+    {
+     "key": "essays",
+     "href": "essays.html",
+     "label": "篇目检索"
+    },
+    {
+     "key": "facsimile",
+     "href": "facsimile.html",
+     "label": "刻本影印"
+    },
+    {
+     "key": "editions",
+     "href": "editions.html",
+     "label": "版本谱系"
+    }
+   ]
+  },
+  "graph": {
+   "items": [
+    {
+     "key": "graph",
+     "href": "graph.html",
+     "label": "关系图谱"
+    },
+    {
+     "key": "volumes",
+     "href": "volumes.html",
+     "label": "卷次结构"
+    },
+    {
+     "key": "authors",
+     "href": "authors.html",
+     "label": "作者谱系"
+    },
+    {
+     "key": "sources",
+     "href": "sources.html",
+     "label": "典籍源流"
+    }
+   ]
+  },
+  "research": {
+   "items": [
+    {
+     "key": "research",
+     "href": "research.html",
+     "label": "评点研究"
+    },
+    {
+     "key": "about",
+     "href": "about.html",
+     "label": "关于本站"
+    }
+   ]
+  }
+ }
 }

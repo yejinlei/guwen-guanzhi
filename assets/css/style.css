@@ -296,3 +296,10 @@ select:focus{outline:2px solid rgba(44,74,110,.35);border-color:var(--dian);}
 @media(max-width:880px){.fac-grid{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:560px){.fac-grid{grid-template-columns:1fr;}}
 .cover{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--line);border-radius:4px;background:var(--paper-2);display:block;}
+
+/* ==== 二级导航（六大菜单下的子标签） ==== */
+.subnav{max-width:1180px;margin:6px auto 0;padding:0 22px;display:flex;flex-wrap:wrap;gap:6px;}
+.subnav a{font-size:13.5px;color:var(--ink-2);background:var(--paper-2);border:1px solid #e0d6c2;
+  padding:5px 14px;border-radius:3px;letter-spacing:.04em;white-space:nowrap;}
+.subnav a:hover{border-color:var(--zhu);color:var(--zhu);}
+.subnav a.active{background:var(--dian);border-color:var(--dian);color:#fff;}
