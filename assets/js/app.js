@@ -528,7 +528,7 @@
     const state = {
       id: parseInt(new URLSearchParams(location.search).get('id'), 10) || 1,
       mode: 'dual',          // jian | fan | baihua | dual
-      notes: false, appr: false, varr: false,
+      notes: false, appr: false, varr: false, rel: false,
       vol: null, kw: ''
     };
     state.id = Math.min(items.length, Math.max(1, state.id));
@@ -547,7 +547,7 @@
 
     mount(`
       ${sec('版本阅读', 'Reader')}
-      <p class="section-note">十二卷 222 篇分层阅读：正文可在简体、繁体、白话、简白对照间切换；学习层挂字词注解与篇旨评析，研究层附简繁异文校勘。正文按卷外置于 <code>data/text/</code>，注释译文外置于 <code>data/reader/</code>，全部按需读取。</p>
+      <p class="section-note">十二卷 222 篇分层阅读：正文可在简体、繁体、白话、简白对照间切换；学习层挂字词注解与篇旨评析，研究层附简繁异文校勘与本体关系。正文按卷外置于 <code>data/text/</code>，注释译文外置于 <code>data/reader/</code>，全部按需读取。</p>
 
       <div class="card rd-layers">
         <div class="rd-line">
@@ -567,6 +567,7 @@
           <span class="rd-grp research">研究层 · 面向研究者</span>
           <div class="rd-tabs">
             <button class="rd-tab" data-layer="varr">简繁异文校勘</button>
+            <button class="rd-tab" data-layer="rel">本体关系</button>
             <button class="rd-tab" disabled title="二吴评点库建设中，敬请期待">二吴夹批眉批</button>
             <button class="rd-tab" disabled title="历代汇评建设中，敬请期待">历代汇评</button>
           </div>
@@ -592,7 +593,6 @@
           <button id="rd-prev">‹ 上一篇</button>
           <span class="rd-pos" id="rd-pos"></span>
           <span style="display:flex;gap:8px">
-            <button id="rd-essay">进入精读页</button>
             <button id="rd-next">下一篇 ›</button>
           </span>
         </div>
@@ -624,7 +624,6 @@
       $('#rd-src').textContent = `${meta.src || ''}　·　${meta.a || ''}`;
       $('#rd-pos').textContent = `第 ${state.id} / ${items.length} 篇`;
       $('#rd-jump').value = String(state.id);
-      $('#rd-essay').onclick = () => { location.href = 'essay.html?id=' + state.id; };
       $$('#rd-modes .rd-tab').forEach((b) => b.classList.toggle('on', b.dataset.mode === state.mode));
       $$('.rd-tab[data-layer]').forEach((b) => {
         const L = b.dataset.layer;
@@ -661,6 +660,19 @@
       }
       if (state.varr) {
         html += `<hr class="rd-divider"><div class="rd-block"><h4>简繁异文校勘</h4><div id="rd-varbox"><div class="rd-loading">点此展开逐字异文 <button class="rd-vartab" id="rd-varbtn">加载 ${meta.t} 异文</button></div></div></div>`;
+      }
+      if (state.rel) {
+        const eo = E.find((x) => String(x.id) === String(state.id)) || {};
+        const a = byId(A)[eo.a], s = byId(S)[eo.s], g = byId(G)[eo.g], en = byId(ER)[eo.e], v = byId(V)[eo.v];
+        html += `<hr class="rd-divider"><div class="rd-block"><h4>本体关系</h4>
+          <div class="grid g4" style="margin-top:8px">
+            <div class="card"><h3>作者</h3><p>${esc(a ? a.name : '')}${a && a.dynasty ? '（' + esc(a.dynasty) + '）' : ''}</p></div>
+            <div class="card"><h3>典籍出处</h3><p>${esc(s ? s.name : '')}</p></div>
+            <div class="card"><h3>文体</h3><p>${esc(g ? g.name : '')}</p></div>
+            <div class="card"><h3>卷次 · 时代</h3><p>${esc(v ? v.name : '')} · ${esc(en ? en.name : '')}</p></div>
+          </div>
+          <p class="section-note" style="margin-top:12px">三元组：<code>gggz:Essay_${eo.id} gggz:derivesFrom gggz:${esc(eo.s)}</code>；<code>gggz:Essay_${eo.id} gggz:hasGenre gggz:${esc(eo.g)}</code>；<code>gggz:Essay_${eo.id} gggz:writtenBy gggz:${esc(eo.a)}</code>。</p>
+        </div>`;
       }
       $('#rd-content').innerHTML = html;
       const vb = $('#rd-varbtn');
