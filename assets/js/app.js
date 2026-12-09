@@ -333,12 +333,26 @@
         <div class="card"><h3>卷次 · 时代</h3><p>${esc(VN[e.v] ? VN[e.v].name : '')} · ${esc(EN[e.e] ? EN[e.e].name : '')}</p></div>
       </div>
       <p class="section-note" style="margin-top:12px">三元组：<code>gggz:Essay_${e.id} gggz:derivesFrom gggz:${e.s}</code>；<code>gggz:Essay_${e.id} gggz:hasGenre gggz:${e.g}</code>。逐篇注释与译文正在分批录入，参见<a href="read.html">全文阅读</a>与<a href="topics.html">主题分析</a>。</p>`;
-    const vr = VAR && VAR.items ? VAR.items.find((x) => x.id === e.id) : null;
+    const vrLite = (VAR && VAR.items ? VAR.items : []).find((x) => String(x.id) === String(e.id)) || null;
+    const vrCount = vrLite ? (vrLite.diff_count || 0) : 0;
     $('#vr').innerHTML = `${sec('版本异文对照', 'Variants')}
-      ${vr && vr.diffs && vr.diffs.length ? `<p class="section-note">以简体通行本（现代标点）与古腾堡繁体本（无现代标点）对校，本篇去标点归一后共 ${vr.diffs.length} 处字词差异；此处仅列机器对校所得，原书异文可能更多。</p>
-        <div class="tbl-wrap"><table class="data-table"><thead><tr><th>类型</th><th>通行本</th><th>古本</th><th>上下文</th></tr></thead><tbody>
-        ${vr.diffs.map((d) => `<tr><td>${esc(d.type)}</td><td>${esc(d.qq || '—')}</td><td>${esc(d.gw || '—')}</td><td>${esc(d.ctx || '')}</td></tr>`).join('')}
-        </tbody></table></div>` : `<p class="section-note">本篇两路公版正文无显著字词差异。</p>`}`;
+      <p class="section-note">以简体通行本（现代标点）与古腾堡繁体本（无现代标点）对校，本篇去标点归一后共 <b id="vrN">${vrCount}</b> 处字词差异；异文按篇单独载入，点此可展开逐条对读。</p>
+      <div id="vrLoad" class="notice" style="cursor:pointer">展开本篇逐条异文</div>
+      <div id="vrTable" style="display:none"></div>`;
+    $('#vrLoad').addEventListener('click', async () => {
+      const box = $('#vrTable'), ld = $('#vrLoad');
+      if (ld.dataset.done === '1') { box.style.display = box.style.display === 'none' ? '' : 'none'; return; }
+      ld.textContent = '正在载入本篇异文…';
+      const vr = await J('variants/' + String(e.id).padStart(3, '0') + '.json').catch(() => null);
+      const diffs = vr && Array.isArray(vr.diffs) ? vr.diffs : [];
+      ld.dataset.done = '1';
+      if (!diffs.length) { ld.textContent = '本篇两路公版正文无显著字词差异。'; ld.style.cursor = 'default'; return; }
+      box.innerHTML = `<div class="tbl-wrap"><table class="data-table"><thead><tr><th>类型</th><th>通行本</th><th>古本</th><th>上下文</th></tr></thead><tbody>
+        ${diffs.map((d) => `<tr><td>${esc(d.type)}</td><td>${esc(d.qq || '—')}</td><td>${esc(d.gw || '—')}</td><td>${esc(d.ctx || '')}</td></tr>`).join('')}
+        </tbody></table></div>
+        <p class="section-note">此处仅列机器对校所得，原书异文可能更多。</p>`;
+      ld.style.display = 'none'; box.style.display = '';
+    });
   }
 
   /* ================= 作者谱系 ================= */
@@ -536,7 +550,7 @@
       J('essays.json'), J('volumes.json'), J('authors.json'), J('sources.json'),
       J('genres.json'), J('eras.json'), J('editions.json'), J('ontology.json'),
       J('relations.json').catch(() => ({ edges: [] })), J('versions.json').catch(() => []),
-      J('variants.json').catch(() => ({ items: [], stats: {} }))
+      J('variants/index.json').catch(() => ({ items: [], stats: {} }))
     ]);
     const views = { home, ontology, graph, volumes, essays, essay, authors, sources, topics, commentary, editions, facsimile, read, about };
     await (views[PAGE] || home)();
